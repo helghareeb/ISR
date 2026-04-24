@@ -47,6 +47,34 @@ A space-efficient probabilistic data structure used to test set membership.
 \end{definition}
 By keeping a small Bloom filter in RAM for each SSTable, the engine avoids expensive disk reads for negative queries.
 
+\section{Storage Structure Comparison}
+
+The following table summarizes the workload alignment, strengths, and liabilities of the primary storage structures covered in this chapter.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Structure} & \textbf{Best-aligned Workloads} & \textbf{Main Strengths} & \textbf{Main Liabilities} \\
+\midrule
+Inverted index & Full-text search, postings traversal, phrase/proximity queries & Excellent lexical retrieval efficiency; mature scoring, pruning, and compression ecosystem & Poor native support for semantic similarity without additional vector indexes \\
+\midrule
+B-tree & Point lookups, range scans, ordered access, OLTP indexing & Strong range semantics; predictable page-oriented structure; well-understood concurrency behavior & Less attractive for write-heavy log-structured ingestion at very large scale \\
+\midrule
+LSM-tree & Write-heavy ingestion, mutable key-value stores, streaming updates & High write throughput; scalable compaction-based persistence; common in modern KV stores (RocksDB) & Compaction cost; read amplification requires Bloom filters to mitigate; unpredictable latency spikes \\
+\midrule
+Bloom filter & Negative-lookup acceleration for SSTable and KV store reads & Space-efficient; zero false negatives; $O(k)$ constant-time lookup & False positives require disk verification; cannot store values; memory budget must be tuned \\
+\midrule
+HNSW graph & Approximate nearest-neighbor search for dense vector indexes & High recall at low latency; excellent for in-memory ANN; supports incremental insertion & High memory footprint; construction is expensive; no exact range semantics \\
+\midrule
+Learned index & Point queries on static or slowly changing datasets & Can reduce index size; exploits data distribution & Limited support for updates; accuracy degrades on out-of-distribution keys; more complex to deploy \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison of primary storage structures used in Information Retrieval systems.}
+\label{tab:storage-structures}
+\end{table}
+
 \section{Summary}
 Building a search engine requires picking the right storage engine. B-trees heavily prioritize highly structured point lookups and range scans. LSM-trees optimize for torrential write ingestion and form the bedrock of distributed indexing systems.
 
@@ -138,3 +166,54 @@ Building a search engine requires picking the right storage engine. B-trees heav
 
 \subsection{Answers to MCQs}
 1. (b), 2. (c), 3. (c), 4. (a), 5. (a), 6. (c), 7. (b), 8. (b), 9. (c), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain the invariants and workloads suited to B-trees and LSM-trees.
+  \item Describe how Bloom filters reduce negative-lookups.
+  \item Relate compaction to write amplification and query behavior.
+  \item Understand where learned indexes may or may not outperform classical structures.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Inverted Index as the Canonical IR Structure
+  \item B-Trees and Page-Oriented Access Paths
+  \item LSM-Trees, Memtables, SSTables, and Compaction
+  \item Bloom Filters and Probabilistic Membership
+  \item Learned Indexes and Their Limits
+  \item Choosing the Right Structure for the Workload
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Petrov~\cite{petrov2019dbinternals} for B-trees, LSM-trees, and storage engines.
+  \item Luo and Carey~\cite{luo2020lsm} -- \emph{LSM-based Storage Techniques: A Survey}.
+  \item Al-Mamun et al.~\cite{almamun2024learnedindexes} -- \emph{A Survey of Learned Indexes}.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item PostgreSQL -- B-tree-backed relational storage.
+  \item RocksDB -- production LSM-tree key-value store.
+  \item LevelDB -- lightweight LSM-tree key-value store.
+  \item Bloom-filter implementations in RocksDB and Apache Arrow.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item YCSB -- Yahoo! Cloud Serving Benchmark.
+  \item fio -- flexible I/O tester for storage workloads.
+  \item Synthetic key distributions for point/range scan analysis.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Benchmark B-tree-backed vs.\ LSM-backed workloads under YCSB.
+  \item Estimate Bloom-filter false-positive trade-offs under memory budgets.
+  \item Write a design memo selecting an index structure for a mutable retrieval corpus.
+\end{itemize}

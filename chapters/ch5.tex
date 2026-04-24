@@ -131,3 +131,54 @@ Algorithms scale systems when hardware alone cannot. Compression trades CPU cycl
 
 \subsection{Answers to MCQs}
 1. (b), 2. (c), 3. (c), 4. (c), 5. (b), 6. (b), 7. (a), 8. (a), 9. (a), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain why compression matters for both disk footprint and query latency.
+  \item Contrast exact lexical retrieval with approximate vector retrieval.
+  \item Understand top-$k$ retrieval, pruning, and candidate-set control.
+  \item Relate ANN recall-latency trade-offs to index design parameters.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Integer Compression and Codecs
+  \item Dynamic Pruning and Early Termination
+  \item Caching, WAND-style Ideas, and Candidate Control
+  \item Exact Vector Search vs.\ Approximate Vector Search
+  \item Quantization, IVF, and Graph Indexes
+  \item Hybrid Candidate Generation
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Pan et al.~\cite{pan2024vdbsurvey} for vector-database and ANN design.
+  \item Taipalus~\cite{taipalus2024vdbconcepts} for VDB concepts.
+  \item Zhao et al.~\cite{zhao2024denseirsurvey} for the dense-retrieval survey.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item FAISS -- Facebook AI similarity search library.
+  \item ANN-Benchmarks -- comparative ANN algorithm benchmarks.
+  \item Lucene vector and postings infrastructure.
+  \item Vespa nearest-neighbor search engine.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item ANN-Benchmarks datasets (SIFT, GloVe, etc.)
+  \item BEIR embedding tasks
+  \item MTEB retrieval tasks
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Compare exact FAISS search with an ANN configuration.
+  \item Measure the impact of retrieval depth on reranking effectiveness.
+  \item Implement a hybrid lexical+dense candidate generator.
+\end{itemize}

@@ -117,3 +117,55 @@ Dense Retrieval fundamentally transforms matching from a string-overlap problem 
 
 \subsection{Answers to MCQs}
 1. (b), 2. (c), 3. (b), 4. (b), 5. (b), 6. (c), 7. (b), 8. (b), 9. (b), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain the bi-encoder and cross-encoder architectures.
+  \item Train or fine-tune a sentence transformer on MS MARCO.
+  \item Compare dense retrieval with BM25 on zero-shot tasks.
+  \item Understand contrastive loss, hard negatives, and the InfoNCE objective.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item The Vocabulary Mismatch Problem
+  \item Word and Sentence Embeddings (Word2Vec, GloVe, SBERT)
+  \item Bi-Encoders and Dual Encoders (DPR)
+  \item Cross-Encoders and Reranking
+  \item Contrastive Training and Hard Negative Mining
+  \item SPLADE and Learned Sparse Retrieval
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Karpukhin et al.~\cite{karpukhin2020dpr} -- DPR for open-domain QA.
+  \item Reimers and Gurevych~\cite{reimers2019sbert} -- Sentence-BERT.
+  \item Xiong et al.~\cite{xiong2021ance} -- ANCE hard negative training.
+  \item Zhao et al.~\cite{zhao2024denseirsurvey} -- dense retrieval survey.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Hugging Face Transformers and Sentence-Transformers library.
+  \item FAISS for dense vector indexing.
+  \item Pyserini for integrated sparse+dense retrieval experiments.
+  \item Tevatron for dense retrieval training.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item MS MARCO passage ranking dataset.
+  \item Natural Questions (NQ) for open-domain QA evaluation.
+  \item BEIR for zero-shot domain transfer evaluation.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Fine-tune or evaluate a bi-encoder (e.g., SBERT) on MS MARCO.
+  \item Compare dense retrieval with BM25 on 3 BEIR tasks.
+  \item Implement contrastive loss with in-batch negatives.
+\end{itemize}

@@ -148,3 +148,58 @@ Evaluation drives IR research. Modern systems typically optimize for nDCG@10 (to
 
 \subsection{Answers to MCQs}
 1. (a), 2. (b), 3. (b), 4. (b), 5. (b), 6. (b), 7. (a), 8. (c), 9. (b), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Compute standard IR metrics correctly (nDCG, MRR, MAP, Recall).
+  \item Distinguish in-domain, out-of-domain, and multilingual evaluation.
+  \item Design experiments that compare effectiveness against efficiency.
+  \item Recognize common reproducibility failures in retrieval research.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Relevance Judgments and Pooling
+  \item Offline Metrics for Retrieval and Reranking
+  \item Benchmark Design and Benchmark Leakage
+  \item Robustness, Zero-Shot Evaluation, and Domain Shift
+  \item Efficiency Metrics: Latency, Throughput, Index Build Time
+  \item Statistical Testing and Reproducibility
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Thakur et al.~\cite{thakur2021beir} -- BEIR paper and SIGIR 2024 resource update.
+  \item Muennighoff et al.~\cite{muennighoff2022mteb} -- MTEB paper and MMTEB extension.
+  \item Craswell et al.~\cite{craswell2021msmarco} for MS MARCO evaluation design.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item \texttt{pytrec\_eval} -- Python bindings for trec\_eval.
+  \item BEIR toolkit -- zero-shot evaluation framework.
+  \item MTEB toolkit -- embedding evaluation at scale.
+  \item ANN-Benchmarks -- ANN algorithm comparison.
+  \item YCSB and fio -- systems-side benchmarking.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item MS MARCO
+  \item TREC DL
+  \item BEIR (18 diverse tasks)
+  \item MTEB / MMTEB (56+ tasks)
+  \item LoTTE (long-tail domain evaluation)
+  \item MIRACL / mMARCO (multilingual)
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Build an evaluation harness for lexical, dense, and hybrid retrievers.
+  \item Compare nDCG@10, MRR@10, and Recall@100 on zero-shot BEIR tasks.
+  \item Benchmark ANN recall-latency trade-offs using ANN-Benchmarks or FAISS.
+\end{itemize}

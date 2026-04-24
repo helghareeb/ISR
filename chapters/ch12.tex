@@ -128,3 +128,53 @@ Operationalizing a search algorithm requires deep systems literacy. An IR engine
 
 \subsection{Answers to MCQs}
 1. (b), 2. (b), 3. (b), 4. (b), 5. (b), 6. (b), 7. (b), 8. (b), 9. (b), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Design a sharding strategy for a large-scale IR index.
+  \item Explain consistency models (strong, eventual, causal) and their impact on freshness.
+  \item Compare NVMe, persistent memory, and storage-class memory for retrieval.
+  \item Analyze the CAP trade-offs for production search systems.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Horizontal Scaling: Sharding and Partitioning Strategies
+  \item Index Replication and Read Scaling
+  \item Distributed Query Execution and Result Merging
+  \item Consistency vs.\ Availability Trade-offs
+  \item Hardware: NVMe, Optane, CXL Memory, and GPU Acceleration
+  \item Operational Concerns: Rolling Updates, Zero-Downtime Reindexing
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Kleppmann~\cite{kleppmann2017ddia} for distributed consistency and partitioning.
+  \item OSDI and EuroSys papers on distributed search systems.
+  \item NVMe specification and CXL consortium whitepapers.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Elasticsearch / OpenSearch -- distributed search clusters.
+  \item Kubernetes -- container orchestration for search deployments.
+  \item fio -- I/O benchmark for NVMe and storage profiling.
+  \item Apache ZooKeeper -- distributed coordination for search clusters.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item Synthetic sharded corpora for partition-level throughput benchmarking.
+  \item MS MARCO for end-to-end distributed retrieval evaluation.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Design a distributed index architecture document for a 10-billion-document corpus.
+  \item Simulate the impact of network partition on retrieval consistency.
+  \item Profile NVMe vs.\ SSD latency for sequential and random index reads.
+\end{itemize}

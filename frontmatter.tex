@@ -1,0 +1,56 @@
+
+% ============================================================
+% FRONTMATTER SECTIONS (from Course Blueprint)
+% ============================================================
+
+\chapter*{Executive Summary}
+\addcontentsline{toc}{chapter}{Executive Summary}
+
+This textbook accompanies a semester-length pre-master course in \emph{Information Storage and Retrieval} that deliberately integrates three traditions too often separated in curricula: classical information retrieval, data and storage systems, and modern neural retrieval with large language models. That integration is no longer optional. Contemporary search and question-answering stacks rely simultaneously on inverted indexes, vector indexes, storage engines, distributed consistency choices, retrieval evaluation, and provenance-aware generation pipelines. A course that teaches only ranking models without storage internals will underspecify latency, freshness, and cost. A course that teaches only storage internals without retrieval models will miss the central design problem of modern knowledge systems.
+
+For pre-master students with a computer-science background, the most defensible design is a 13-week semester with progressive implementation milestones: a lexical retrieval engine, a hybrid sparse+dense system, and a grounded RAG pipeline with explicit evaluation and provenance. The recommended sequencing keeps classical IR early, because even current benchmarks and production systems continue to treat lexical retrieval as a serious baseline rather than a historical curiosity. Dense retrieval, vector databases, and semantic search should therefore be taught as complementary system extensions, not replacements for postings, compression, or query processing.
+
+The course blueprint below is intentionally analytical rather than merely descriptive. It recommends where to put theory, which trade-offs to foreground, how to connect storage abstractions to ranking behavior, and which open-source ecosystems make the material teachable. It also treats metadata, provenance, privacy, and security as first-class topics. That choice is justified both by modern RAG systems, which require trustworthy and updatable external knowledge, and by current storage guidance that emphasizes encryption, access control, and operational safeguards for sensitive data.
+
+% -----------------------------------------------------------
+\chapter*{Assumptions and Unspecified Constraints}
+\addcontentsline{toc}{chapter}{Assumptions and Unspecified Constraints}
+
+\begin{itemize}
+  \item \textbf{Course length}: A standard semester of 13 teaching weeks, with a possible 14th week reserved for project presentations or review.
+  \item \textbf{Audience}: Pre-master students with prior exposure to algorithms, data structures, databases, operating systems, and basic machine learning.
+  \item \textbf{Programming environment}: Python as the primary lab language, with optional Java/JVM exposure through Lucene and Anserini.
+  \item \textbf{Compute}: Labs should be completable on CPU. GPU access enables a richer dense-retrieval and reranking track but is not assumed as a prerequisite.
+  \item \textbf{IR-systems balance}: The exact balance between storage systems and IR theory should depend on whether the host program is closer to databases/systems or NLP/search.
+  \item \textbf{Multilingual}: If the institution requires a stronger multilingual focus, MIRACL, mMARCO, and MMTEB should be expanded into a dedicated week.
+\end{itemize}
+
+% -----------------------------------------------------------
+\chapter*{Recommended Semester Plan}
+\addcontentsline{toc}{chapter}{Recommended Semester Plan}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Week} & \textbf{Lecture Focus} & \textbf{Lab / Deliverable} \\
+\midrule
+1 & Course framing; end-to-end architecture; problem classes & Environment setup; inspect BEIR/MS MARCO collections \\
+2 & Tokenization, normalization, postings, inverted indexes & Build a toy indexer and Boolean/TF--IDF retrieval \\
+3 & BM25, language modeling, ranking pipelines & Reproduce BM25 on a BEIR subset; ablation over $k_1$, $b$ \\
+4 & Evaluation: metrics, qrels, benchmarks, reproducibility & Evaluation harness (nDCG@10, MRR@10, Recall@100) \\
+5 & Query processing, compression, ANN, approximate retrieval & Compare exact FAISS vs. ANN; hybrid candidate generator \\
+6 & Storage data structures: B-trees, LSM-trees, Bloom filters & Benchmark B-tree vs.\ LSM-tree workloads with RocksDB \\
+7 & File systems, local persistence, mmap, journaling & Analyze mmap behavior; storage memo design exercise \\
+8 & Distributed storage: HDFS, S3, object stores, CAP & Design distributed index architecture document \\
+9 & Neural IR: BERT, bi-encoders, dense retrieval, DPR & Fine-tune or evaluate a bi-encoder on MS MARCO \\
+10 & Hybrid retrieval, vector databases, ColBERT, RRF & Build a hybrid BM25+dense pipeline with Milvus/pgvector \\
+11 & Transformers, RAG, LLMs, grounded generation & Build an end-to-end RAG pipeline; evaluate faithfulness \\
+12 & Scalability, sharding, consistency, hardware & System design session: partitioning and replication trade-offs \\
+13 & Metadata, provenance, privacy, security, governance & Capstone project presentations or design review \\
+\bottomrule
+\end{tabularx}
+\caption{Recommended 13-week semester plan for the ISR course.}
+\label{tab:semester-plan}
+\end{table}

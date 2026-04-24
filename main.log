@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.3.23)  24 APR 2026 03:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.3.23)  24 APR 2026 06:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -984,7 +984,7 @@ Library (tcolorbox): 'tcbposter.code.tex' version '6.4.1'
  (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 64
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 69
 .
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -995,27 +995,34 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count356
 \l__pdf_internal_box=\box111
 )
-No file main.aux.
+(./main.aux (./frontmatter.aux) (./abbreviations.aux) (./chapters/ch1.aux)
+(./chapters/ch2.aux) (./chapters/ch3.aux) (./chapters/ch4.aux)
+(./chapters/ch5.aux) (./chapters/ch6.aux) (./chapters/ch7.aux)
+(./chapters/ch8.aux) (./chapters/ch9.aux) (./chapters/ch10.aux)
+(./chapters/ch11.aux) (./chapters/ch12.aux) (./chapters/ch13.aux)
+(./chapters/ch14.aux) (./appendices/question_bank.aux) (./appendices/labs.aux)
+(./backmatter_extras.aux))
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 64.
-LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 69.
+LaTeX Font Info:    ... okay on input line 69.
+
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -1050,20 +1057,20 @@ LaTeX Font Info:    ... okay on input line 64.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 64.
-Package microtype Info: Applying patch `item' on input line 64.
-Package microtype Info: Applying patch `toc' on input line 64.
-Package microtype Info: Applying patch `eqnum' on input line 64.
-Package microtype Info: Applying patch `footnote' on input line 64.
-Package microtype Info: Applying patch `verbatim' on input line 64.
-LaTeX Info: Redefining \microtypesetup on input line 64.
+LaTeX Info: Redefining \microtypecontext on input line 69.
+Package microtype Info: Applying patch `item' on input line 69.
+Package microtype Info: Applying patch `toc' on input line 69.
+Package microtype Info: Applying patch `eqnum' on input line 69.
+Package microtype Info: Applying patch `footnote' on input line 69.
+Package microtype Info: Applying patch `verbatim' on input line 69.
+LaTeX Info: Redefining \microtypesetup on input line 69.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 64.
+LaTeX Info: Redefining \showhyphens on input line 69.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1071,12 +1078,13 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 64.
+Package hyperref Info: Link coloring OFF on input line 69.
+ (./main.out)
+(./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-
-(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count357
 \scratchdimen=\dimen312
@@ -1102,37 +1110,37 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count363
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 6
-8.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 7
+3.
 
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 6
-8.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 7
+3.
 
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-68.
+73.
 
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-68.
+73.
 
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 68.
+(Font)              <12> on input line 73.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 68.
+(Font)              <8> on input line 73.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 68.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 68.
+(Font)              <6> on input line 73.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 73.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -1141,7 +1149,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 68.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 73.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -1150,17 +1158,26 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
+3.
+
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
 
 [1
 
 
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-ec.enc}]
-No file main.toc.
-\tf@toc=\write5
-\openout5 = `main.toc'.
-
+dvips/lm/lm-ec.enc}] (./main.toc
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 6.
 
 
 
@@ -1168,159 +1185,121 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.70 \chapter
-             *{Preface} [1
+l.34 ....1}TF-IDF Weighting}{12}{subsection.3.3.1}
+                                                  % [1
 
 ]
 
-[2
+[2]
+
+[3]
+
+[4])
+\tf@toc=\write5
+\openout5 = `main.toc'.
+
+
+
+[5]
+
+[6
 
 ]
+\openout2 = `frontmatter.aux'.
+
+ (./frontmatter.tex
+
+[7
+
+
+]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
+0.
+ (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+[8
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}])
+
+[9
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
+dvips/lm/lm-rm.enc}]
+\openout2 = `abbreviations.aux'.
+
+ (./abbreviations.tex [10
+
+
+
+
+])
+
+[11]
 \openout2 = `chapters/ch1.aux'.
 
  (./chapters/ch1.tex
 Chapter 1.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-4.
-(/usr/share/texmf/tex/latex/lm/ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-
-! Package pgfkeys Error: I do not know the key '/tcb/RAG vs. Traditional IR' an
-d I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.21 \begin{keyinsight}[RAG vs. Traditional IR]
-                                               
-This error message was generated by an \errmessage
-command, so I can't give any explicit help.
-Pretend that you're Hercule Poirot: Examine all clues,
-and deduce the truth by order and method.
-
 
 
 [1
 
 
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
-
-! Package tikz Error: Giving up on this path. Did you forget a semicolon?.
-
-See the tikz package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.44 \draw[arrow] (index) <
-                           -> (storage);
-(That was another \errmessage.)
-
-Missing character: There is no < in font nullfont!
-Missing character: There is no - in font nullfont!
-Missing character: There is no > in font nullfont!
-Missing character: There is no ( in font nullfont!
-Missing character: There is no s in font nullfont!
-Missing character: There is no t in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no r in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no g in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no ) in font nullfont!
-Missing character: There is no ; in font nullfont!
-
-LaTeX Warning: Reference `fig:architecture' on page 2 undefined on input line 5
-4.
-
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 59.
 
 
-[2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/en
-c/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+]
 
-! Package pgfkeys Error: I do not know the key '/tcb/Zero-Shot Evaluation' and 
-I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.82 \begin{keyinsight}[Zero-Shot Evaluation]
-                                             
-(That was another \errmessage.)
-
-
+[2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
 [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
 
-[4])
+[4]
 
-[5]
+[5])
+
+[6]
 \openout2 = `chapters/ch2.aux'.
 
  (./chapters/ch2.tex
 Chapter 2.
 
-! Package pgfkeys Error: I do not know the key '/tcb/Positional Indexes' and I 
-am going to ignore it. Perhaps you misspelled it.
 
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.17 \begin{keyinsight}[Positional Indexes]
-                                           
-(That was another \errmessage.)
-
-
-
-[6
+[7
 
 
 
 
 ]
 
-[7]
-
-[8])
+[8]
 
 [9]
+
+[10])
+
+[11]
 \openout2 = `chapters/ch3.aux'.
 
  (./chapters/ch3.tex
 Chapter 3.
 
 
-[10
+[12
 
 
 
 
 ]
 
-! Package pgfkeys Error: I do not know the key '/tcb/The IDF Heuristic' and I a
-m going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.29 \begin{keyinsight}[The IDF Heuristic]
-                                          
-(That was another \errmessage.)
-
-
-
-[11]
-
-[12])
-
 [13]
+
+[14]
+
+[15])
+
+[16]
 \openout2 = `chapters/ch4.aux'.
 
  (./chapters/ch4.tex
@@ -1335,74 +1314,24 @@ cess-fully re-trieved. $\OML/lmm/m/it/10.95 R \OT1/lmr/m/n/10.95 (-20) = []$\T1
 
 
 
-[14
+[17
 
 
 
 
 ]
 
-! Package pgfkeys Error: I do not know the key '/tcb/Zero-Shot Generalization' 
-and I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.50 \begin{keyinsight}[Zero-Shot Generalization]
-                                                 
-(That was another \errmessage.)
-
-
-
-[15]
-
-[16])
-
-[17]
-\openout2 = `chapters/ch5.aux'.
-
- (./chapters/ch5.tex
-Chapter 5.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-2.
-(/usr/share/texmf/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-
-
-[18
-
-
-
-
-]
+[18]
 
 [19]
 
 [20])
 
 [21]
-\openout2 = `chapters/ch6.aux'.
+\openout2 = `chapters/ch5.aux'.
 
- (./chapters/ch6.tex
-Chapter 6.
-
-! Package pgfkeys Error: I do not know the key '/tcb/LSM-Tree Philosophy' and I
- am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.22 \begin{keyinsight}[LSM-Tree Philosophy]
-                                            
-(That was another \errmessage.)
-
+ (./chapters/ch5.tex
+Chapter 5.
 
 
 [22
@@ -1414,116 +1343,57 @@ l.22 \begin{keyinsight}[LSM-Tree Philosophy]
 
 [23]
 
-[24])
+[24]
 
-[25]
+[25])
+
+[26]
+\openout2 = `chapters/ch6.aux'.
+
+ (./chapters/ch6.tex
+Chapter 6.
+
+
+[27
+
+
+
+
+]
+
+[28]
+
+[29]
+
+[30]
+
+[31])
+
+[32]
 \openout2 = `chapters/ch7.aux'.
 
  (./chapters/ch7.tex
 Chapter 7.
 
 
-[26
+[33
 
 
 
 
 ]
 
-! Package pgfkeys Error: I do not know the key '/tcb/The Power of mmap' and I a
-m going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.27 \begin{keyinsight}[The Power of mmap]
-                                          
-(That was another \errmessage.)
-
-
-
-[27]
-
-[28])
-
-[29]
-\openout2 = `chapters/ch8.aux'.
-
- (./chapters/ch8.tex
-Chapter 8.
-
-! Package pgfkeys Error: I do not know the key '/tcb/Why Search Engines Love Ob
-ject Storage' and I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.15 ...t}[Why Search Engines Love Object Storage]
-                                                  
-(That was another \errmessage.)
-
-
-
-[30
-
-
-
-
-]
-
-[31]
-
-[32])
-
-[33]
-\openout2 = `chapters/ch9.aux'.
-
- (./chapters/ch9.tex
-Chapter 9.
-
-! Package pgfkeys Error: I do not know the key '/tcb/The InfoNCE Loss Function'
- and I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.19 \begin{keyinsight}[The InfoNCE Loss Function]
-                                                  
-(That was another \errmessage.)
-
-
-
-[34
-
-
-
-
-]
+[34]
 
 [35]
 
 [36])
 
 [37]
-\openout2 = `chapters/ch10.aux'.
+\openout2 = `chapters/ch8.aux'.
 
- (./chapters/ch10.tex
-Chapter 10.
-
-! Package pgfkeys Error: I do not know the key '/tcb/Native Vector Stores vs. E
-xtensions' and I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.9 ...sight}[Native Vector Stores vs. Extensions]
-                                                  
-(That was another \errmessage.)
-
+ (./chapters/ch8.tex
+Chapter 8.
 
 
 [38
@@ -1534,46 +1404,59 @@ l.9 ...sight}[Native Vector Stores vs. Extensions]
 ]
 
 [39]
-! You can't use `macro parameter character #' in horizontal mode.
-l.79 ...s a smoothing factor to prevent the rank #
-                                                  1 result from dominating t...
-Sorry, but I'm not programmed to handle this case;
-I'll just pretend that you didn't ask for it.
-If you're in the wrong mode, you might be able to
-return to the right one by typing `I}' or `I$' or `I\par'.
 
-! You can't use `macro parameter character #' in horizontal mode.
-l.79 ...e summation too heavily compared to rank #
-                                                  5.
-Sorry, but I'm not programmed to handle this case;
-I'll just pretend that you didn't ask for it.
-If you're in the wrong mode, you might be able to
-return to the right one by typing `I}' or `I$' or `I\par'.
+[40]
+
+[41])
+
+[42]
+\openout2 = `chapters/ch9.aux'.
+
+ (./chapters/ch9.tex
+Chapter 9.
+
+
+[43
 
 
 
-[40])
 
-[41]
+]
+
+[44]
+
+[45]
+
+[46])
+
+[47]
+\openout2 = `chapters/ch10.aux'.
+
+ (./chapters/ch10.tex
+Chapter 10.
+
+
+[48
+
+
+
+
+]
+
+[49]
+
+[50]
+
+[51])
+
+[52]
 \openout2 = `chapters/ch11.aux'.
 
  (./chapters/ch11.tex
 Chapter 11.
 
-! Package pgfkeys Error: I do not know the key '/tcb/The Accuracy vs. Latency T
-rade-off' and I am going to ignore it. Perhaps you misspelled it.
 
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.19 ...sight}[The Accuracy vs. Latency Trade-off]
-                                                  
-(That was another \errmessage.)
-
-
-
-[42
+[53
 
 
 
@@ -1586,18 +1469,20 @@ Overfull \hbox (32.16422pt too wide) in paragraph at lines 31--32
 
 
 
-[43]
+[54]
 
-[44])
+[55]
 
-[45]
+[56])
+
+[57]
 \openout2 = `chapters/ch12.aux'.
 
  (./chapters/ch12.tex
 Chapter 12.
 
 
-[46
+[58
 
 
 
@@ -1607,105 +1492,172 @@ Chapter 12.
 
 Overfull \hbox (39.91983pt too wide) has occurred while \output is active
 \T1/lmr/m/sl/10.95 CHAPTER 12.  SCALABILITY, CONSISTENCY, DISTRIBUTED OPERATION
-S, AND HARDWARE \T1/lmr/m/n/10.95 47
+S, AND HARDWARE \T1/lmr/m/n/10.95 59
  []
 
-[47]
+[59]
 
 
 Overfull \hbox (39.91983pt too wide) has occurred while \output is active
 \T1/lmr/m/sl/10.95 CHAPTER 12.  SCALABILITY, CONSISTENCY, DISTRIBUTED OPERATION
-S, AND HARDWARE \T1/lmr/m/n/10.95 48
+S, AND HARDWARE \T1/lmr/m/n/10.95 60
  []
 
-[48])
+[60]
 
 
 Overfull \hbox (39.91983pt too wide) has occurred while \output is active
 \T1/lmr/m/sl/10.95 CHAPTER 12.  SCALABILITY, CONSISTENCY, DISTRIBUTED OPERATION
-S, AND HARDWARE \T1/lmr/m/n/10.95 49
+S, AND HARDWARE \T1/lmr/m/n/10.95 61
  []
 
-[49]
+[61])
+
+
+Overfull \hbox (39.91983pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 12.  SCALABILITY, CONSISTENCY, DISTRIBUTED OPERATION
+S, AND HARDWARE \T1/lmr/m/n/10.95 62
+ []
+
+[62]
 \openout2 = `chapters/ch13.aux'.
 
  (./chapters/ch13.tex
 Chapter 13.
 
-! Package pgfkeys Error: I do not know the key '/tcb/Citation and Trust' and I 
-am going to ignore it. Perhaps you misspelled it.
 
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.24 \begin{keyinsight}[Citation and Trust]
-                                           
-(That was another \errmessage.)
-
-
-
-[50
+[63
 
 
 
 
 ]
 
-[51]
+[64]
 
-[52])
+[65]
 
-[53]
+[66])
+
+[67]
+\openout2 = `chapters/ch14.aux'.
+
+ (./chapters/ch14.tex
+Chapter 14.
+
+
+[68
+
+
+
+
+]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 41.
+
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 69
+ []
+
+[69]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 70
+ []
+
+[70]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 71
+ []
+
+[71]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 72
+ []
+
+[72]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 73
+ []
+
+[73]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 74
+ []
+
+[74]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 75
+ []
+
+[75]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 76
+ []
+
+[76]
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 77
+ []
+
+[77])
+
+
+Overfull \hbox (36.34332pt too wide) has occurred while \output is active
+\T1/lmr/m/sl/10.95 CHAPTER 14.  IPFS AND CONTENT-ADDRESSED STORAGE FOR INFORMAT
+ION RETRIEVAL \T1/lmr/m/n/10.95 78
+ []
+
+[78]
 \openout2 = `appendices/question_bank.aux'.
 
  (./appendices/question_bank.tex
 Appendix A.
 
-! Package pgfkeys Error: I do not know the key '/tcb/Instructor Note' and I am 
-going to ignore it. Perhaps you misspelled it.
 
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.6 \begin{keyinsight}[Instructor Note]
-                                       
-(That was another \errmessage.)
-
-
-
-[54
+[79
 
 
 
 
 ])
 
-[55]
+[80]
 
-[56]
+[81]
 \openout2 = `appendices/labs.aux'.
 
  (./appendices/labs.tex
 Appendix B.
 
-! Package pgfkeys Error: I do not know the key '/tcb/The Objective' and I am go
-ing to ignore it. Perhaps you misspelled it.
 
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.9 \begin{keyinsight}[The Objective]
-                                     
-(That was another \errmessage.)
-
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 13.
-
-
-[57
+[82
 
 
 
@@ -1715,71 +1667,75 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 39.
 
 
-[58]
+[83]
 
-[59])
+[84])
 
-[60]
+[85]
+\openout2 = `backmatter_extras.aux'.
 
-[61
+ (./backmatter_extras.tex
+
+[86
+
+
+
+
+])
+
+[87
+
+]
+
+[88
 
 
 
 
 ]
 
-[62
+[89
 
 ]
 
-[63] (./main.aux (./chapters/ch1.aux) (./chapters/ch2.aux) (./chapters/ch3.aux)
-(./chapters/ch4.aux) (./chapters/ch5.aux) (./chapters/ch6.aux)
-(./chapters/ch7.aux) (./chapters/ch8.aux) (./chapters/ch9.aux)
-(./chapters/ch10.aux) (./chapters/ch11.aux) (./chapters/ch12.aux)
-(./chapters/ch13.aux) (./appendices/question_bank.aux) (./appendices/labs.aux))
+[90] (./main.aux (./frontmatter.aux) (./abbreviations.aux) (./chapters/ch1.aux)
+(./chapters/ch2.aux) (./chapters/ch3.aux) (./chapters/ch4.aux)
+(./chapters/ch5.aux) (./chapters/ch6.aux) (./chapters/ch7.aux)
+(./chapters/ch8.aux) (./chapters/ch9.aux) (./chapters/ch10.aux)
+(./chapters/ch11.aux) (./chapters/ch12.aux) (./chapters/ch13.aux)
+(./chapters/ch14.aux) (./appendices/question_bank.aux) (./appendices/labs.aux)
+(./backmatter_extras.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  A9766933E953D380C79593FC244ABB3E;29311.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: FA34A93FD8D8D4FAE699560C4DB35DE3;38960.
  ) 
 Here is how much of TeX's memory you used:
- 36390 strings out of 473197
- 729236 string characters out of 5718605
- 1642151 words of memory out of 5000000
- 57700 multiletter control sequences out of 15000+600000
- 638773 words of font info for 208 fonts, out of 8000000 for 9000
+ 37382 strings out of 473197
+ 743697 string characters out of 5718605
+ 1653178 words of memory out of 5000000
+ 58157 multiletter control sequences out of 15000+600000
+ 655349 words of font info for 241 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,8n,96p,1001b,2163s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,96p,1001b,2099s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></u
 sr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/p
 ublic/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/shar
 e/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm
 /lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/f
-onts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pf
-b></usr/share/texmf/fonts/type1/public/lm/lmro10.pfb></usr/share/texmf/fonts/ty
-pe1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></us
-r/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/pu
-blic/lm/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/s
-ymbols/msbm10.pfb>
-Output written on main.pdf (66 pages, 502329 bytes).
+onts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb>
+</usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type
+1/public/lm/lmro10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr
+/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/publ
+ic/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (102 pages, 637728 bytes).
 PDF statistics:
- 1613 PDF objects out of 1728 (max. 8388607)
- 1469 compressed objects within 15 object streams
- 1034 named destinations out of 1200 (max. 500000)
- 44701 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 3130 PDF objects out of 3580 (max. 8388607)
+ 2933 compressed objects within 30 object streams
+ 1462 named destinations out of 1728 (max. 500000)
+ 54533 words of extra memory for PDF output out of 61914 (max. 10000000)
 

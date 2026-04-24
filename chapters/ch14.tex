@@ -1,0 +1,452 @@
+\chapter{IPFS and Content-Addressed Storage for Information Retrieval}
+
+\section{Introduction}
+The Internet was built on \textbf{location-addressed} storage: a URL encodes \emph{where} a resource lives, not \emph{what} it is. This model breaks when servers go offline, content changes silently, or censorship removes resources. The \textbf{InterPlanetary File System (IPFS)} inverts this paradigm by identifying data by a cryptographic hash of its content---a \textbf{Content Identifier (CID)}. In an ISR context, this shift has profound implications: retrieval systems can verify document integrity at fetch time, corpus snapshots become reproducible by construction, and provenance is baked into the addressing scheme itself.
+
+\begin{definition}[IPFS]
+IPFS is a peer-to-peer, content-addressed, versioned file system protocol designed to make the web faster, safer, and more open. It combines ideas from BitTorrent (data exchange), Git (Merkle DAG versioning), and Kademlia DHT (peer routing) into a unified hypermedia distribution protocol \cite{benet2014ipfs}.
+\end{definition}
+
+\section{Location-Addressing vs.\ Content-Addressing}
+
+\textbf{Location-Addressing} (HTTP): The identifier specifies a server and path.
+\begin{center}
+\texttt{https://example.com/docs/paper.pdf}
+\end{center}
+Problems: link rot, silent mutation, single point of failure, geographic latency.
+
+\textbf{Content-Addressing} (IPFS): The identifier is derived from the content itself.
+\begin{center}
+\texttt{ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi}
+\end{center}
+Properties: \textbf{immutability} (changing content changes the CID), \textbf{verifiability} (any peer can confirm integrity), \textbf{deduplication} (identical content has one CID globally).
+
+\begin{keyinsight}[Content-Addressing and Reproducible Retrieval]
+In IR evaluation, dataset drift is a critical reproducibility threat. IPFS CIDs act as cryptographic commitments to a corpus snapshot. A paper that reports results on \texttt{bafybei...} can be reproduced exactly years later, because the CID guarantees byte-level identity of the corpus.
+\end{keyinsight}
+
+\section{Content Identifiers (CIDs)}
+
+A CID is a self-describing content address. Version 1 CIDs have the structure:
+\[
+\text{CIDv1} = \underbrace{\text{multibase}}_{\text{encoding}} + \underbrace{\text{version}}_{\text{v1}} + \underbrace{\text{multicodec}}_{\text{dag-pb, raw, \ldots}} + \underbrace{\text{multihash}}_{\text{hash-fn} + \text{digest}}
+\]
+
+\begin{definition}[Multihash]
+A self-describing hash format: the first bytes encode the hash function identifier and digest length, followed by the raw digest. This allows future-proofing: a system can upgrade from SHA-256 to SHA-3 without breaking existing CIDs.
+\end{definition}
+
+\subsection{Computing a CID in Python}
+
+\begin{lstlisting}[language=Python, caption=Computing a CID for a Document]
+import hashlib, base64
+
+def sha256_multihash(data: bytes) -> bytes:
+    """Return a SHA2-256 multihash (function code 0x12, len 0x20)."""
+    digest = hashlib.sha256(data).digest()
+    return bytes([0x12, 0x20]) + digest
+
+def cid_v0(data: bytes) -> str:
+    """CIDv0 = base58btc(multihash) -- same as IPFS 0.x."""
+    import base58  # pip install base58
+    return base58.b58encode(sha256_multihash(data)).decode()
+
+document = b"Information Storage and Retrieval: A Systems Approach"
+print("CIDv0:", cid_v0(document))
+\end{lstlisting}
+
+\section{Merkle Directed Acyclic Graphs (Merkle DAGs)}
+
+IPFS stores all data as nodes in a \textbf{Merkle DAG}: a directed acyclic graph where each node is identified by the CID of its serialized content, and edges point from parent nodes to the CIDs of their children.
+
+\begin{definition}[Merkle DAG]
+A Merkle DAG is a DAG in which every node $v$ is labeled with $h(v) = H(\text{data}(v) \| h(c_1) \| h(c_2) \| \ldots)$, where $H$ is a cryptographic hash function and $c_i$ are the children of $v$. The root CID therefore commits to the entire sub-DAG.
+\end{definition}
+
+\subsection{UnixFS Layer}
+Files and directories are encoded using \textbf{UnixFS}, a protocol-buffers schema layered on the Merkle DAG. A large file is chunked (default: 256\,KB blocks), each chunk stored as a leaf node, and a root node holds the list of child CIDs plus the file metadata.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.2cm and 2cm,
+  block/.style={rectangle, draw, fill=blue!10, rounded corners, text width=3cm, align=center, minimum height=0.9cm},
+  leaf/.style={rectangle, draw, fill=green!15, rounded corners, text width=2.5cm, align=center, minimum height=0.8cm},
+  arrow/.style={thick,->,>=stealth}
+]
+\node[block] (root) {Root CID \\ (file metadata)};
+\node[leaf, below left=of root]  (c1) {Chunk 1 CID \\ 256 KB};
+\node[leaf, below=of root]       (c2) {Chunk 2 CID \\ 256 KB};
+\node[leaf, below right=of root] (c3) {Chunk 3 CID \\ 128 KB};
+\draw[arrow] (root) -- (c1);
+\draw[arrow] (root) -- (c2);
+\draw[arrow] (root) -- (c3);
+\end{tikzpicture}
+\caption{UnixFS Merkle DAG for a 640\,KB file split into three chunks.}
+\label{fig:merkle-dag}
+\end{figure}
+
+\section{IPFS Architecture}
+
+IPFS is composed of three loosely coupled subsystems:
+
+\subsection{libp2p: The Networking Layer}
+\textbf{libp2p} is a modular, transport-agnostic networking stack. It handles:
+\begin{itemize}
+  \item \textbf{Peer identity}: Each node has a \texttt{PeerID} derived from the public key hash.
+  \item \textbf{Multiplexing}: Multiple streams over a single connection (QUIC, TCP, WebSockets).
+  \item \textbf{NAT traversal}: Hole-punching and relay nodes for peers behind firewalls.
+\end{itemize}
+
+\subsection{Kademlia DHT: Routing and Discovery}
+IPFS uses a variant of the \textbf{Kademlia} distributed hash table for content routing. Each provider record maps a CID to the set of peers that hold that content.
+
+\begin{definition}[Kademlia Distance]
+The XOR metric defines distance between two node IDs $u$ and $v$ as $d(u,v) = u \oplus v$, interpreted as an unsigned integer. Routing tables store $k$ peers per $i$-th bit bucket (typically $k=20$).
+\end{definition}
+
+A \textbf{provider record} lookup proceeds in $O(\log N)$ network hops where $N$ is the number of peers.
+
+\subsection{BitSwap: Block Exchange}
+\textbf{BitSwap} is the data transfer protocol. Each peer maintains:
+\begin{itemize}
+  \item A \textbf{wantlist}: the set of CIDs it needs.
+  \item A \textbf{ledger}: tracking data exchanged with each peer (tit-for-tat incentives).
+\end{itemize}
+
+When a peer needs block $B$, it broadcasts its wantlist; peers holding $B$ respond and the block is validated against its CID before acceptance.
+
+\section{IPNS: Mutable Pointers in an Immutable System}
+
+CIDs are immutable: publishing a new version of a corpus produces a new CID. \textbf{IPNS} (InterPlanetary Name System) provides a mutable layer by binding a \texttt{PeerID} (or a cryptographic key) to a CID via a signed record.
+
+\[
+\text{IPNS record} = \text{Sign}_{sk}\!\left(\text{CID}_{\text{latest}}, \text{sequence}, \text{validity}\right)
+\]
+
+This allows a search system to publish a stable IPNS name for a corpus index while the underlying CID changes with each re-indexing pass.
+
+\section{IPFS as a Storage Backend for IR Systems}
+
+\subsection{Corpus Archival and Reproducibility}
+Storing a research corpus on IPFS pins an exact, verifiable snapshot. Any evaluation run that cites the corpus CID is \emph{reproducible by construction}---no drift, no deletion.
+
+\subsection{Decentralized Document Store}
+An IR pipeline can use IPFS as the raw document store, with the inverted index mapping term $\rightarrow$ list of CIDs rather than list of numeric document IDs. At retrieval time, each CID is fetched from the IPFS network and the content is verified before serving.
+
+\subsection{Provenance in RAG Pipelines}
+In a RAG system, retrieved chunks can include their CID as a source attribution token. The LLM prompt is augmented with:
+\begin{verbatim}
+Context [CID: bafybei...]: The BM25 algorithm was proposed in 1994.
+\end{verbatim}
+The orchestrator validates that the cited CID actually produced the chunk, preventing hallucinated citations.
+
+\section{Filecoin: Incentivized Decentralized Storage}
+
+\textbf{Filecoin} is the economic layer built on top of IPFS. It converts IPFS's altruistic pinning model into a verifiable market:
+
+\begin{itemize}
+  \item \textbf{Storage providers} commit to storing CIDs and prove it via \emph{Proof of Replication} (PoRep) and \emph{Proof of Spacetime} (PoSt).
+  \item \textbf{Clients} pay FIL tokens for guaranteed storage over a contracted duration.
+  \item \textbf{Retrieval market}: A separate sub-protocol allows clients to pay for fast retrieval latency.
+\end{itemize}
+
+For IR systems managing large, high-value corpora (legal documents, medical records, scientific datasets), Filecoin provides a decentralized alternative to AWS S3 with cryptographic storage proofs.
+
+\section{Practical: Python with IPFS on Ubuntu}
+
+\subsection{Installation}
+
+\begin{verbatim}
+# Install IPFS daemon (Ubuntu)
+wget https://dist.ipfs.tech/kubo/v0.28.0/kubo_v0.28.0_linux-amd64.tar.gz
+tar -xvzf kubo_v0.28.0_linux-amd64.tar.gz
+sudo bash kubo/install.sh
+ipfs init
+ipfs daemon &
+
+# Python client
+pip install ipfshttpclient
+\end{verbatim}
+
+\subsection{Adding and Retrieving Documents}
+
+\begin{lstlisting}[language=Python, caption=IPFS Document Storage and Retrieval]
+import ipfshttpclient
+import json
+
+# Connect to local IPFS daemon
+client = ipfshttpclient.connect('/ip4/127.0.0.1/tcp/5001')
+
+# --- Store a document ---
+document = {
+    "title": "BM25 and Beyond",
+    "abstract": "A survey of probabilistic IR models.",
+    "year": 2024
+}
+doc_bytes = json.dumps(document).encode('utf-8')
+result = client.add_bytes(doc_bytes)
+cid = result  # e.g., "QmXoypiz..."
+print(f"Stored with CID: {cid}")
+
+# --- Retrieve and verify ---
+retrieved_bytes = client.cat(cid)
+retrieved_doc = json.loads(retrieved_bytes)
+assert retrieved_doc == document, "Content mismatch!"
+print("Integrity verified:", retrieved_doc['title'])
+\end{lstlisting}
+
+\subsection{Building a CID-based Inverted Index}
+
+\begin{lstlisting}[language=Python, caption=CID-Indexed Inverted Index over IPFS]
+import ipfshttpclient
+import json
+from collections import defaultdict
+
+client = ipfshttpclient.connect('/ip4/127.0.0.1/tcp/5001')
+
+corpus = [
+    "information retrieval systems design",
+    "neural retrieval with dense embeddings",
+    "distributed storage and information systems",
+]
+
+# 1. Store each document on IPFS, record CID
+cid_index = {}
+for doc in corpus:
+    cid = client.add_bytes(doc.encode())
+    cid_index[cid] = doc
+    print(f"  CID: {cid[:20]}... -> '{doc[:40]}'")
+
+# 2. Build an inverted index: term -> [CID, ...]
+inverted = defaultdict(list)
+for cid, text in cid_index.items():
+    for term in set(text.lower().split()):
+        inverted[term].append(cid)
+
+# 3. Query
+query = "retrieval"
+hits = inverted.get(query, [])
+print(f"\nQuery '{query}' matched {len(hits)} document(s):")
+for cid in hits:
+    content = client.cat(cid).decode()
+    print(f"  [{cid[:16]}...] {content}")
+\end{lstlisting}
+
+\subsection{Pinning for Persistent Availability}
+
+\begin{lstlisting}[language=Python, caption=Pinning IPFS Content for Availability]
+# Pin a CID locally so garbage collection does not remove it
+client.pin.add(cid)
+
+# List all pinned CIDs
+pinned = client.pin.ls(type='recursive')
+print(f"Pinned {len(pinned['Keys'])} objects.")
+
+# Pin to a remote pinning service (e.g., Pinata, Web3.Storage)
+# export PINATA_API_KEY=... and use their REST API instead
+\end{lstlisting}
+
+\section{Integration with Vector Databases and RAG}
+
+\subsection{IPFS-Backed Chunk Store for RAG}
+
+\begin{lstlisting}[language=Python, caption=RAG Pipeline with IPFS Provenance]
+from sentence_transformers import SentenceTransformer
+import faiss, numpy as np, ipfshttpclient, json
+
+client  = ipfshttpclient.connect()
+encoder = SentenceTransformer('all-MiniLM-L6-v2')
+
+# --- Index phase ---
+chunks = [
+    "IPFS uses content-addressed storage based on CIDs.",
+    "BM25 is a probabilistic ranking function.",
+    "Kademlia DHT enables O(log N) routing.",
+]
+cids, embeddings = [], []
+for chunk in chunks:
+    cid = client.add_bytes(chunk.encode())
+    cids.append(cid)
+    embeddings.append(encoder.encode(chunk))
+
+matrix = np.vstack(embeddings).astype('float32')
+faiss.normalize_L2(matrix)
+index = faiss.IndexFlatIP(matrix.shape[1])
+index.add(matrix)
+
+# --- Retrieval phase ---
+def rag_retrieve(query: str, k: int = 2):
+    q_emb = encoder.encode([query]).astype('float32')
+    faiss.normalize_L2(q_emb)
+    _, idx = index.search(q_emb, k)
+    results = []
+    for i in idx[0]:
+        cid = cids[i]
+        text = client.cat(cid).decode()
+        results.append({"cid": cid, "text": text})
+    return results
+
+hits = rag_retrieve("How does IPFS route content?")
+for h in hits:
+    print(f"  CID: {h['cid'][:20]}... | {h['text']}")
+\end{lstlisting}
+
+\section{Limitations and Deployment Considerations}
+
+\begin{enumerate}
+  \item \textbf{Latency}: First-byte latency on IPFS can be seconds if content is not cached locally. Production systems must pre-pin hot documents.
+  \item \textbf{Availability}: Content survives only as long as at least one peer pins it. Without Filecoin or a pinning service, data may disappear.
+  \item \textbf{NAT traversal}: Peers behind symmetric NAT cannot connect directly. libp2p relays add latency and bandwidth costs.
+  \item \textbf{Mutability}: IPFS is inherently immutable. IPNS records expire and must be republished; this creates operational overhead for frequently updated corpora.
+  \item \textbf{Privacy}: CIDs are public by default. Sensitive documents must be encrypted before adding to IPFS; the CID reveals content length even if the data is encrypted.
+  \item \textbf{Indexing overhead}: The DHT lookup for a CID adds $O(\log N)$ round-trip times vs.\ a direct HTTP GET.
+\end{enumerate}
+
+\section{Summary}
+IPFS introduces a fundamentally different storage model for IR systems: content-addressed, peer-to-peer, and cryptographically verifiable. For research reproducibility, decentralized archival, and provenance-grounded RAG pipelines, IPFS provides capabilities that location-addressed systems cannot match. Its integration with IR requires careful engineering around latency, availability, and mutability trade-offs, but the benefits in terms of corpus integrity and attribution are significant.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What property of a CID guarantees that two files with identical content always produce the same identifier?
+    \begin{enumerate}[label=(\alph*)]
+        \item Random UUID assignment
+        \item Cryptographic hashing of the content
+        \item Server-side sequential numbering
+        \item Base64 encoding of the filename
+    \end{enumerate}
+
+    \item In the Kademlia DHT used by IPFS, the distance between two node IDs is computed as:
+    \begin{enumerate}[label=(\alph*)]
+        \item Euclidean distance
+        \item Hamming distance
+        \item XOR of the two IDs interpreted as an integer
+        \item SHA-256 of their concatenation
+    \end{enumerate}
+
+    \item Which IPFS subsystem is responsible for peer-to-peer block exchange using a wantlist?
+    \begin{enumerate}[label=(\alph*)]
+        \item libp2p
+        \item IPNS
+        \item BitSwap
+        \item Kademlia DHT
+    \end{enumerate}
+
+    \item What is a Merkle DAG?
+    \begin{enumerate}[label=(\alph*)]
+        \item A sorted string table used in LSM-trees
+        \item A DAG where each node is labeled by the cryptographic hash of its content plus its children's hashes
+        \item A peer routing table in Kademlia
+        \item A mutable name record in IPNS
+    \end{enumerate}
+
+    \item Why is IPFS content immutable by default?
+    \begin{enumerate}[label=(\alph*)]
+        \item Because IPFS nodes reject write operations
+        \item Because the CID is derived from the content; any modification produces a different CID
+        \item Because Filecoin enforces read-only contracts
+        \item Because libp2p prevents data modification
+    \end{enumerate}
+
+    \item IPNS provides:
+    \begin{enumerate}[label=(\alph*)]
+        \item A cryptographic proof of storage
+        \item A mutable pointer that maps a stable name to a changing CID
+        \item An index of all content in the IPFS network
+        \item A billing mechanism for storage providers
+    \end{enumerate}
+
+    \item What is the primary incentive mechanism in Filecoin for storage providers?
+    \begin{enumerate}[label=(\alph*)]
+        \item Altruistic community contribution
+        \item FIL token rewards contingent on Proof of Replication and Proof of Spacetime
+        \item DNS-level SLAs
+        \item Peer reputation scores only
+    \end{enumerate}
+
+    \item In an IR system, storing chunk CIDs alongside retrieved text in a RAG prompt enables:
+    \begin{enumerate}[label=(\alph*)]
+        \item Faster ANN search
+        \item Cryptographically verifiable provenance for generated answers
+        \item Smaller embedding dimensions
+        \item Higher BM25 scores
+    \end{enumerate}
+
+    \item Which of the following is a genuine limitation of IPFS for production IR systems?
+    \begin{enumerate}[label=(\alph*)]
+        \item CIDs are not globally unique
+        \item Content is unavailable if no peer pins it and the creator goes offline
+        \item IPFS cannot store binary data
+        \item IPFS requires a GPU to compute CIDs
+    \end{enumerate}
+
+    \item What Python library provides an HTTP client to a locally running IPFS daemon?
+    \begin{enumerate}[label=(\alph*)]
+        \item \texttt{requests-ipfs}
+        \item \texttt{ipfshttpclient}
+        \item \texttt{py-ipfs}
+        \item \texttt{hashlib}
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (c), 4. (b), 5. (b), 6. (b), 7. (b), 8. (b), 9. (b), 10. (b)
+
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Contrast content-addressing with location-addressing and articulate the IR implications.
+  \item Explain CID construction, Merkle DAG structure, and UnixFS chunking.
+  \item Describe the roles of libp2p, BitSwap, and the Kademlia DHT in the IPFS stack.
+  \item Build a Python-based IPFS document store and CID-indexed inverted index.
+  \item Integrate IPFS provenance into a RAG pipeline.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Location- vs.\ Content-Addressing
+  \item CIDs and Multihash
+  \item Merkle DAGs and UnixFS
+  \item IPFS Architecture: libp2p, DHT, BitSwap
+  \item IPNS and Mutable References
+  \item Filecoin Incentivization
+  \item Python Integration and Practical Deployment
+  \item IR Applications: Reproducibility, Provenance, RAG
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Benet~\cite{benet2014ipfs} -- the original IPFS white paper.
+  \item Maymounkov and Mazi\`{e}res~\cite{maymounkov2002kademlia} -- Kademlia DHT.
+  \item Protocol Labs documentation: \url{https://docs.ipfs.tech}
+  \item Filecoin specification: \url{https://spec.filecoin.io}
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Kubo (go-ipfs) -- reference IPFS implementation.
+  \item \texttt{ipfshttpclient} -- Python HTTP client for the IPFS daemon API.
+  \item \texttt{py-cid} -- CID parsing and construction in Python.
+  \item Web3.Storage / Pinata -- hosted IPFS pinning services.
+  \item Estuary -- open-source Filecoin storage onboarding.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item BEIR corpora pinned to IPFS for reproducible zero-shot evaluation.
+  \item arXiv abstract dataset as a decentralized research corpus.
+  \item Wikipedia dumps stored as content-addressed snapshots.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Pin the MS MARCO dev set to a local IPFS node; record its root CID.
+  \item Build a CID-indexed BM25 retriever; verify document integrity on retrieval.
+  \item Extend the RAG pipeline to include CID citations and validate them post-generation.
+  \item Compare IPFS retrieval latency (cold vs.\ warm cache) against local disk retrieval.
+\end{itemize}

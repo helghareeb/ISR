@@ -1,0 +1,37 @@
+
+\chapter*{Capstone Recommendations}
+\addcontentsline{toc}{chapter}{Capstone Recommendations}
+
+A strong semester project should force students to integrate retrieval quality with systems behavior. The most educational project format is a comparative design-and-build exercise with a fixed corpus and a fixed question set. Student teams then choose one lexical baseline, one dense or hybrid baseline, and one storage architecture; they must report effectiveness, latency, memory footprint, update cost, and provenance/security choices.
+
+\textbf{Good capstone templates include:}
+
+\begin{itemize}
+  \item A small-scale domain-specific search engine with a chosen corpus (e.g., arXiv abstracts, PubMed, Wikipedia subsets), evaluated against BEIR or a custom qrel set.
+  \item A RAG pipeline with explicit provenance: the system must identify which retrieved chunks supported each generated sentence.
+  \item A latency-effectiveness analysis comparing BM25, a bi-encoder, and a hybrid system under different query loads and index sizes.
+  \item A storage architecture comparison: the same retrieval pipeline backed by (a) a PostgreSQL-style database, (b) an LSM-tree KV store, and (c) a cloud object store, with measured query latency and index build time.
+\end{itemize}
+
+\textbf{Grading rubric should include:}
+
+\begin{enumerate}
+  \item Correct implementation of the chosen retrieval pipeline (lexical, dense, or hybrid).
+  \item Evaluation using at least two standard metrics (e.g., nDCG@10 and Recall@100).
+  \item Systems profiling: latency distribution, memory footprint, index build time.
+  \item A written design memo justifying storage and indexing choices.
+  \item Provenance and security: which data sources are used, how are they attributed, and what access controls are applied.
+\end{enumerate}
+
+% -----------------------------------------------------------
+\chapter*{Open Questions and Limitations}
+\addcontentsline{toc}{chapter}{Open Questions and Limitations}
+
+\begin{itemize}
+  \item The exact balance between storage systems and IR theory should depend on whether the host program is closer to databases/systems or NLP/search. The blueprint is biased toward a systems-aware IR stance; programs with a strong databases tradition may want to expand chapters 6--8.
+  \item The blueprint assumes that a GPU is optional. If GPU access is guaranteed, a richer dense-retrieval and reranking track can be added, including fine-tuning cross-encoders and training bi-encoders with hard negatives.
+  \item The bibliography is a \emph{starter skeleton}, not an exhaustive bibliography for every subsection, tool, and dataset named above. Each instructor should supplement with current papers from SIGIR, ECIR, EMNLP, NeurIPS, VLDB, and FAST.
+  \item If the institution requires a stronger multilingual focus, MIRACL, mMARCO, and MMTEB should be expanded into a dedicated week, replacing or merging with Chapter 4 (Evaluation).
+  \item The treatment of hardware (Chapter 12) assumes standard commodity servers with SSDs and optional NVMe. Programs with access to specialized hardware (e.g., GPUs, FPGAs, or CXL memory) may want to expand the hardware section significantly.
+  \item Privacy and security (Chapter 13) is covered at an introductory level appropriate for a search systems course. A deeper treatment would require dedicated courses in data privacy, applied cryptography, and AI safety.
+\end{itemize}

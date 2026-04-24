@@ -136,3 +136,55 @@ Algorithms are useless if they violate privacy or fabricate answers. Enterprise 
 
 \subsection{Answers to MCQs}
 1. (b), 2. (b), 3. (b), 4. (c), 5. (b), 6. (b), 7. (a), 8. (a), 9. (b), 10. (c)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Design a metadata schema supporting provenance, versioning, and access control.
+  \item Explain data lineage tracking in RAG systems.
+  \item Apply encryption, access control, and compliance requirements to retrieval systems.
+  \item Identify attack vectors specific to vector databases and RAG pipelines.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Metadata Schema Design for Retrieval Systems
+  \item Provenance Tracking and Data Lineage
+  \item Access Control and Role-Based Authorization
+  \item Encryption at Rest and in Transit
+  \item Privacy-Preserving Retrieval and Differential Privacy
+  \item Security Attack Vectors for Vector Databases and RAG
+  \item Regulatory Compliance: GDPR, HIPAA, and Data Governance
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Lewis et al.~\cite{lewis2020rag} for provenance motivation in RAG.
+  \item Su et al.~\cite{su2024dragin} for dynamic retrieval with LLMs.
+  \item W3C PROV specification for data provenance standards.
+  \item NIST AI RMF and OWASP Top-10 for LLM security.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Apache Atlas -- metadata management and governance.
+  \item MLflow -- experiment tracking and model provenance.
+  \item HashiCorp Vault -- secrets management for retrieval pipelines.
+  \item RAGAS -- RAG evaluation including faithfulness and context relevance.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item Synthetic annotated corpora for provenance tracking experiments.
+  \item MS MARCO with source attribution for RAG faithfulness evaluation.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Design a provenance schema for a RAG pipeline over a medical corpus.
+  \item Implement role-based access control over a vector database.
+  \item Analyze GDPR compliance requirements for a search system storing personal data.
+\end{itemize}

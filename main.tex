@@ -37,10 +37,9 @@
   borderline west={4pt}{0pt}{blue!70!black},
   colback=blue!5!white,
   sharp corners,
-  title=\textbf{Key Insight},
+  title=\textbf{Key Insight\ifx\\#1\\\else: #1\fi},
   coltitle=blue!70!black,
-  attach title to upper={\ -- \ },
-  #1
+  attach title to upper={\ -- \ }
 }
 
 \lstset{
@@ -57,8 +56,14 @@
 \setlist[itemize]{leftmargin=2em}
 \setlist[enumerate]{leftmargin=2.25em}
 
-\title{\Huge \textbf{Information Storage and Retrieval: A Systems Approach} \\[0.5em] \Large A Comprehensive Textbook for Faculty of Computers and Information Sciences}
-\author{\Large \textbf{Faculty of Computers and Information Sciences} \\ \large Mansoura University, Egypt}
+\title{\Huge \textbf{Information Storage and Retrieval: A Systems Approach} \\[0.5em] \Large A Comprehensive Textbook for Graduate Studies in Computer and Information Sciences}
+\author{
+  \Large \textbf{Haitham A. El-Ghareeb} \\
+  \large Associate Professor, Information Systems Department \\
+  \large Faculty of Computers and Information Sciences \\
+  \large Mansoura University, Egypt \\
+  \normalsize \texttt{helghareeb@mans.edu.eg}
+}
 \date{April 2026}
 
 \begin{document}
@@ -68,7 +73,10 @@
 \tableofcontents
 
 \chapter*{Preface}
-This textbook is designed for pre-master students at the Faculty of Computers and Information Sciences, Mansoura University, Egypt. It provides an integrated view of Information Storage and Retrieval (ISR) that combines classical theory with modern neural approaches and storage systems engineering.
+This textbook is designed for pre-master and graduate students at the Faculty of Computers and Information Sciences, Mansoura University, Egypt. It provides an integrated, systems-level view of Information Storage and Retrieval (ISR) that combines rigorous classical theory with modern neural approaches, distributed storage engineering, and emerging decentralized paradigms. Each chapter includes mathematical derivations, Python code examples runnable on Ubuntu, architectural diagrams, curated exercises, and an instructor guide aligned with a 13-week semester plan.
+
+\include{frontmatter}
+\include{abbreviations}
 
 \mainmatter
 
@@ -85,10 +93,12 @@ This textbook is designed for pre-master students at the Faculty of Computers an
 \include{chapters/ch11}
 \include{chapters/ch12}
 \include{chapters/ch13}
+\include{chapters/ch14}
 
 \appendix
 \include{appendices/question_bank}
 \include{appendices/labs}
+\include{backmatter_extras}
 
 \backmatter
 \chapter*{Bibliography}
@@ -120,6 +130,15 @@ This textbook is designed for pre-master students at the Faculty of Computers an
 \bibitem{luo2020lsm} Chen Luo and Michael J. Carey. \newblock LSM-based Storage Techniques: A Survey. \newblock \emph{The VLDB Journal}, 2020.
 \bibitem{craswell2021msmarco} Nick Craswell et al. \newblock MS MARCO: Benchmarking Ranking Models in the Large-Data Regime. \newblock In \emph{SIGIR Forum / Perspectives}, 2021.
 \bibitem{bonifacio2021mmarco} Luiz Henrique Bonifacio et al. \newblock mMARCO: A Multilingual Version of the MS MARCO Passage Ranking Dataset. \newblock arXiv:2108.13897, 2021.
+\bibitem{benet2014ipfs} Juan Benet. \newblock IPFS -- Content Addressed, Versioned, P2P File System. \newblock arXiv:1407.3561, 2014.
+\bibitem{maymounkov2002kademlia} Petar Maymounkov and David Mazi\`{e}res. \newblock Kademlia: A Peer-to-Peer Information System Based on the XOR Metric. \newblock In \emph{IPTPS}, 2002.
+\bibitem{protocollabs2023filecoin} Protocol Labs. \newblock Filecoin: A Decentralized Storage Network. \newblock Technical Report, Protocol Labs, 2023. \newblock \url{https://spec.filecoin.io}
+\bibitem{cid2023multiformats} Protocol Labs. \newblock Multiformats: Self-Describing Values for Future-Proof Systems. \newblock \url{https://multiformats.io}, 2023.
+\bibitem{buttcher2010ir} Stefan B\"uttcher, Charles L.A. Clarke, and Gordon V. Cormack. \newblock \emph{Information Retrieval: Implementing and Evaluating Search Engines}. \newblock MIT Press, 2010.
+\bibitem{croft2010search} W. Bruce Croft, Donald Metzler, and Trevor Strohman. \newblock \emph{Search Engines: Information Retrieval in Practice}. \newblock Addison-Wesley, 2010.
+\bibitem{robertson1994bm25} Stephen Robertson and Steve Walker. \newblock Some Simple Effective Approximations to the 2-Poisson Model for Probabilistic Weighted Retrieval. \newblock In \emph{SIGIR}, 1994.
+\bibitem{johnson2019faiss} Jeff Johnson, Matthijs Douze, and Herv\'e J\'egou. \newblock Billion-Scale Similarity Search with GPUs. \newblock \emph{IEEE Transactions on Big Data}, 2021.
+\bibitem{malkov2018hnsw} Yu.~A. Malkov and D.~A. Yashunin. \newblock Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs. \newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 2020.
 \end{thebibliography}
 
 \end{document}

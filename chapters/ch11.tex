@@ -128,3 +128,56 @@ Search systems no longer just return blue links. Cross-Encoders maximize ranking
 
 \subsection{Answers to MCQs}
 1. (b), 2. (b), 3. (b), 4. (c), 5. (a), 6. (b), 7. (b), 8. (c), 9. (b), 10. (a)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain the Transformer architecture and multi-head self-attention.
+  \item Design and evaluate an end-to-end RAG pipeline.
+  \item Distinguish faithful, hallucinated, and partially grounded generation.
+  \item Apply prompt engineering for retrieval-grounded question answering.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Transformer Architecture and Self-Attention
+  \item BERT and Pre-trained Language Models
+  \item Cross-Encoders for Reranking
+  \item RAG Architecture: Retriever, Context Assembly, and Generator
+  \item Faithfulness, Hallucination, and Provenance
+  \item Advanced RAG: Iterative, Adaptive, and Agentic Retrieval
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Vaswani et al.~\cite{vaswani2017transformer} -- Attention Is All You Need.
+  \item Devlin et al.~\cite{devlin2019bert} -- BERT.
+  \item Lewis et al.~\cite{lewis2020rag} -- original RAG paper.
+  \item Gao et al.~\cite{gao2024ragsurvey} -- RAG for LLMs survey.
+  \item Fan et al.~\cite{fan2024ragllm} -- RAG meets LLMs survey.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Hugging Face Transformers.
+  \item LangChain / LlamaIndex -- RAG orchestration frameworks.
+  \item RAGAS -- RAG evaluation framework.
+  \item Haystack -- end-to-end search and QA pipelines.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item Natural Questions (NQ) and TriviaQA for open-domain QA.
+  \item MS MARCO for retrieval quality baseline.
+  \item BEIR for zero-shot transfer.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Build an end-to-end RAG pipeline with explicit retrieval and generation steps.
+  \item Evaluate faithfulness using RAGAS or a custom citation-matching metric.
+  \item Compare single-hop vs.\ multi-hop retrieval on a multi-document QA task.
+\end{itemize}

@@ -132,3 +132,53 @@ Scaling ISR requires abandoning the illusions of local POSIX semantics. Object s
 
 \subsection{Answers to MCQs}
 1. (b), 2. (c), 3. (a), 4. (b), 5. (b), 6. (a), 7. (a), 8. (b), 9. (b), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain the trade-offs between HDFS, S3-style object stores, and Ceph.
+  \item Relate the CAP theorem to retrieval freshness and availability.
+  \item Connect distributed storage interfaces to retrieval latency and update throughput.
+  \item Understand naming conventions, mutability models, and consistency guarantees.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item HDFS Architecture and Retrieval Integration
+  \item S3-Style Object Storage and Key Semantics
+  \item Ceph and Distributed Block Storage
+  \item CAP Theorem and Consistency Models
+  \item Replication, Erasure Coding, and Fault Tolerance
+  \item Cold vs.\ Hot Storage Tiering
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Kleppmann~\cite{kleppmann2017ddia} for distributed-systems consistency framing.
+  \item HDFS design documentation and SOSP/EuroSys papers on distributed file systems.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item HDFS -- Hadoop Distributed File System.
+  \item MinIO -- S3-compatible self-hosted object storage.
+  \item Ceph -- scalable distributed storage system.
+  \item Apache Kafka -- distributed log for streaming ingestion.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item fio for distributed throughput benchmarking.
+  \item YCSB-Cloud for cloud storage benchmarking.
+  \item Synthetic multi-TB corpora for shard-level latency analysis.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Design a distributed index architecture document for a 10TB corpus.
+  \item Compare latency and throughput of HDFS vs.\ S3 for index segment storage.
+  \item Analyze the impact of replication factor on write latency and read availability.
+\end{itemize}

@@ -41,7 +41,7 @@ A modern retrieval stack is a multi-layered pipeline. Let us formally decompose 
 \node[block, below=of ranking] (rag) {Generation (LLM)};
 
 \draw[arrow] (ingest) -- (index);
-\draw[arrow] (index) <-> (storage);
+\draw[thick, <->, >=stealth] (index) -- (storage);
 \draw[arrow] (index) -- (retrieval);
 \draw[arrow] (retrieval) -- (ranking);
 \draw[arrow] (ranking) -- (rag);
@@ -174,3 +174,57 @@ This chapter established the macro-level view of ISR. Designing a search engine 
 
 \subsection{Answers to MCQs}
 1. (b), 2. (a), 3. (b), 4. (b), 5. (b), 6. (b), 7. (b), 8. (b), 9. (b), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain the full dataflow from ingestion to ranked answer generation.
+  \item Distinguish retrieval effectiveness, storage efficiency, freshness, latency, and trust as separate design objectives.
+  \item Identify where classical IR, databases, file systems, and neural retrieval interact.
+  \item Motivate why course projects should evaluate both quality metrics and systems metrics.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Problem Taxonomy
+  \item End-to-End Retrieval Architecture
+  \item Storage vs.\ Index vs.\ Ranking Layer
+  \item Lexical, Sparse, Dense, and Hybrid Retrieval
+  \item From Search Engines to RAG Systems
+  \item Experimental Reproducibility and Benchmark Culture
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Manning et al.~\cite{manning2008introir} for foundational vocabulary and index structures.
+  \item Petrov~\cite{petrov2019dbinternals} for the storage-engine viewpoint.
+  \item Kleppmann~\cite{kleppmann2017ddia} for distributed-systems framing.
+  \item Zhu et al.~\cite{zhu2025llm4ir} for the LLM-for-IR survey.
+  \item Gao et al.~\cite{gao2024ragsurvey} for the RAG survey.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Apache Lucene -- high-performance full-text search library.
+  \item Anserini / Pyserini -- reproducible IR toolkits built on Lucene.
+  \item Haystack -- open-source orchestration framework for LLM and RAG pipelines.
+  \item Elasticsearch / OpenSearch -- distributed search and analytics engines.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item MS MARCO -- large-scale passage and document retrieval benchmark.
+  \item TREC Deep Learning Track -- official NIST benchmark for neural retrieval.
+  \item BEIR -- heterogeneous zero-shot evaluation benchmark.
+  \item MTEB -- massive text embedding benchmark spanning 56 tasks.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Draw a reference architecture for a domain-specific search system.
+  \item Write a short memo comparing lexical search, vector search, and RAG.
+  \item Run an existing benchmark end-to-end and identify which layers remain opaque.
+\end{itemize}

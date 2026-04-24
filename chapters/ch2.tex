@@ -145,3 +145,55 @@ Text processing choices directly dictate the upper bound of a search engine's re
 
 \subsection{Answers to MCQs}
 1. (a), 2. (b), 3. (b), 4. (b), 5. (b), 6. (b), 7. (b), 8. (a), 9. (b), 10. (b)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Construct and inspect postings lists and positional indexes.
+  \item Explain how preprocessing choices alter recall, precision, and storage footprint.
+  \item Compare document-level, field-level, and passage-level indexing.
+  \item Understand why index design controls later ranking and query-time options.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Corpus Acquisition and Cleaning
+  \item Tokenization and Normalization
+  \item Stemming, Lemmatization, and Vocabulary Control
+  \item Postings Lists, Positions, and Skip Information
+  \item Fielded and Passage Indexing
+  \item Incremental Indexing and Refresh
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Manning et al.~\cite{manning2008introir}, Chs.~1--7.
+  \item B\"uttcher, Clarke, Cormack, \emph{Information Retrieval: Implementing and Evaluating Search Engines}.
+  \item Zhao et al.~\cite{zhao2024denseirsurvey} for contrast with dense indexing.
+  \item Thakur et al.~\cite{thakur2021beir} for why robust lexical baselines still matter.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Lucene analyzers and codecs -- industry-standard text analysis pipeline.
+  \item Anserini / Pyserini -- reproducible indexing pipelines over Lucene.
+  \item Elasticsearch analyzers -- configurable NLP processing chains.
+  \item OpenSearch text analysis plugins -- community-maintained analyzer extensions.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item Cranfield / TREC-style toy corpora for first indexing labs.
+  \item MS MARCO passages and documents.
+  \item NFCorpus, ArguAna, SciFact via BEIR.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Implement a positional inverted index from scratch.
+  \item Compare stemming and no-stemming retrieval on a BEIR subset.
+  \item Measure the effect of passage segmentation on retrieval quality.
+\end{itemize}

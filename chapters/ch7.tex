@@ -124,3 +124,54 @@ Understanding file system behavior and memory-mapping is critical for IR enginee
 
 \subsection{Answers to MCQs}
 1. (b), 2. (c), 3. (d), 4. (b), 5. (a), 6. (b), 7. (b), 8. (b), 9. (b), 10. (a)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Explain the distinction between file systems, storage engines, and databases.
+  \item Compare ext4, XFS, and ZFS-like design philosophies.
+  \item Connect local persistence choices to retrieval latency and update freshness.
+  \item Understand how file-system journaling interacts with crash recovery in search systems.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Files, Blocks, Extents, and Inodes
+  \item Journaling and Crash Recovery
+  \item ext4 Design
+  \item XFS Design
+  \item ZFS / OpenZFS Concepts
+  \item Databases on Top of File Systems
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Petrov~\cite{petrov2019dbinternals} for local storage design and access methods.
+  \item Kleppmann~\cite{kleppmann2017ddia} for durability and crash-recovery framing.
+  \item Selected OS/storage systems papers from FAST / SOSP / OSDI.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item PostgreSQL -- relational engine with WAL-based crash recovery.
+  \item RocksDB -- LSM-tree engine with configurable flushing and compaction.
+  \item ext4/XFS kernel tools (tune2fs, xfs\_admin).
+  \item OpenZFS toolchain (zpool, zfs commands).
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item fio workloads for sequential/random read-write benchmarking.
+  \item YCSB for database-layer workload simulation.
+  \item Filebench-style metadata workloads.
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Compare ext4 and XFS behavior under metadata-heavy retrieval workloads.
+  \item Study how mmap-based indexing behaves on different file systems.
+  \item Analyze which parts of a search engine should live in a database vs.\ flat files.
+\end{itemize}

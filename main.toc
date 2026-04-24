@@ -1,3 +1,7 @@
+\contentsline {chapter}{Executive Summary}{vii}{chapter*.3}%
+\contentsline {chapter}{Assumptions and Unspecified Constraints}{viii}{chapter*.4}%
+\contentsline {chapter}{Recommended Semester Plan}{ix}{chapter*.5}%
+\contentsline {chapter}{List of Abbreviations}{x}{chapter*.7}%
 \contentsline {chapter}{\numberline {1}Course Framing and End-to-End System View}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Introduction}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Problem Taxonomy in ISR}{1}{section.1.2}%
@@ -8,148 +12,194 @@
 \contentsline {section}{\numberline {1.7}Review Questions}{3}{section.1.7}%
 \contentsline {subsection}{\numberline {1.7.1}Multiple Choice Questions}{3}{subsection.1.7.1}%
 \contentsline {subsection}{\numberline {1.7.2}Answers to MCQs}{5}{subsection.1.7.2}%
-\contentsline {chapter}{\numberline {2}Text Processing and Classical Indexing}{6}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Introduction}{6}{section.2.1}%
-\contentsline {section}{\numberline {2.2}The Inverted Index Architecture}{6}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Corpus Preprocessing Pipeline}{6}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Tokenization and Normalization}{6}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Stemming and Lemmatization}{7}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Advanced Indexing Concepts}{7}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Fielded and Passage Indexing}{7}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Skip Pointers}{7}{subsection.2.4.2}%
-\contentsline {section}{\numberline {2.5}Summary}{7}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Review Questions}{8}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Multiple Choice Questions}{8}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Answers to MCQs}{9}{subsection.2.6.2}%
-\contentsline {chapter}{\numberline {3}Classical IR Models and Ranking}{10}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Introduction}{10}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Boolean and Extended Boolean Retrieval}{10}{section.3.2}%
-\contentsline {section}{\numberline {3.3}The Vector Space Model (VSM)}{10}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}TF-IDF Weighting}{10}{subsection.3.3.1}%
-\contentsline {section}{\numberline {3.4}Probabilistic Models and Okapi BM25}{11}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Language Modeling for IR}{11}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Summary}{12}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Review Questions}{12}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}Multiple Choice Questions}{12}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Answers to MCQs}{13}{subsection.3.7.2}%
-\contentsline {chapter}{\numberline {4}Evaluation, Experimentation, and Benchmarks}{14}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Introduction}{14}{section.4.1}%
-\contentsline {section}{\numberline {4.2}The Cranfield Paradigm}{14}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Core Evaluation Metrics}{14}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Set-Based Metrics (Unranked)}{14}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Rank-Aware Metrics}{15}{subsection.4.3.2}%
-\contentsline {section}{\numberline {4.4}Benchmarks and The Generalization Problem}{15}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Summary}{15}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Review Questions}{16}{section.4.6}%
-\contentsline {subsection}{\numberline {4.6.1}Multiple Choice Questions}{16}{subsection.4.6.1}%
-\contentsline {subsection}{\numberline {4.6.2}Answers to MCQs}{17}{subsection.4.6.2}%
-\contentsline {chapter}{\numberline {5}Query Processing, Compression, and Approximate Retrieval}{18}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Introduction}{18}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Index Compression Techniques}{18}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Delta Encoding}{18}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Variable-Byte (VByte) and Bit-Aligned Encodings}{18}{subsection.5.2.2}%
-\contentsline {section}{\numberline {5.3}Dynamic Pruning (Early Termination)}{18}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Approximate Nearest Neighbor (ANN) Search}{19}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Inverted File Index (IVF)}{19}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Hierarchical Navigable Small World (HNSW) Graphs}{19}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Summary}{19}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Review Questions}{19}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Multiple Choice Questions}{19}{subsection.5.6.1}%
-\contentsline {subsection}{\numberline {5.6.2}Answers to MCQs}{21}{subsection.5.6.2}%
-\contentsline {chapter}{\numberline {6}Core Storage Data Structures and Storage Engines}{22}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Introduction}{22}{section.6.1}%
-\contentsline {section}{\numberline {6.2}The I/O Bottleneck}{22}{section.6.2}%
-\contentsline {section}{\numberline {6.3}B-Trees}{22}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Log-Structured Merge-Trees (LSM-Trees)}{22}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Architecture of an LSM-Tree}{23}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Write and Read Amplification}{23}{subsection.6.4.2}%
-\contentsline {section}{\numberline {6.5}Probabilistic Checks: Bloom Filters}{23}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Summary}{23}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Review Questions}{24}{section.6.7}%
-\contentsline {subsection}{\numberline {6.7.1}Multiple Choice Questions}{24}{subsection.6.7.1}%
-\contentsline {subsection}{\numberline {6.7.2}Answers to MCQs}{25}{subsection.6.7.2}%
-\contentsline {chapter}{\numberline {7}Databases, File Systems, and Local Persistence}{26}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Introduction}{26}{section.7.1}%
-\contentsline {section}{\numberline {7.2}File System Architecture}{26}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Prominent Local File Systems}{26}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Memory-Mapped I/O (mmap)}{27}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Journaling and Durability}{27}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Summary}{27}{section.7.6}%
-\contentsline {section}{\numberline {7.7}Review Questions}{27}{section.7.7}%
-\contentsline {subsection}{\numberline {7.7.1}Multiple Choice Questions}{27}{subsection.7.7.1}%
-\contentsline {subsection}{\numberline {7.7.2}Answers to MCQs}{29}{subsection.7.7.2}%
-\contentsline {chapter}{\numberline {8}Distributed and Cloud Storage Systems}{30}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Introduction}{30}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Storage Abstractions}{30}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Replication and Fault Domains}{30}{section.8.3}%
-\contentsline {section}{\numberline {8.4}Consistency and the CAP Theorem}{31}{section.8.4}%
-\contentsline {section}{\numberline {8.5}Summary}{31}{section.8.5}%
-\contentsline {section}{\numberline {8.6}Review Questions}{31}{section.8.6}%
-\contentsline {subsection}{\numberline {8.6.1}Multiple Choice Questions}{31}{subsection.8.6.1}%
-\contentsline {subsection}{\numberline {8.6.2}Answers to MCQs}{33}{subsection.8.6.2}%
-\contentsline {chapter}{\numberline {9}Neural IR, Embeddings, and Dense Retrieval}{34}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Introduction}{34}{section.9.1}%
-\contentsline {section}{\numberline {9.2}The Bi-Encoder Architecture}{34}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Contrastive Learning and InfoNCE}{34}{section.9.3}%
-\contentsline {section}{\numberline {9.4}Advanced Training: Hard Negative Mining}{35}{section.9.4}%
-\contentsline {section}{\numberline {9.5}Summary}{35}{section.9.5}%
-\contentsline {section}{\numberline {9.6}Review Questions}{35}{section.9.6}%
-\contentsline {subsection}{\numberline {9.6.1}Multiple Choice Questions}{35}{subsection.9.6.1}%
-\contentsline {subsection}{\numberline {9.6.2}Answers to MCQs}{37}{subsection.9.6.2}%
-\contentsline {chapter}{\numberline {10}Hybrid Retrieval, Vector Databases, and Serving Systems}{38}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Introduction}{38}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Vector Databases}{38}{section.10.2}%
-\contentsline {subsection}{\numberline {10.2.1}Metadata Filtering}{38}{subsection.10.2.1}%
-\contentsline {section}{\numberline {10.3}Hybrid Fusion Techniques}{39}{section.10.3}%
-\contentsline {section}{\numberline {10.4}Late Interaction (ColBERT)}{39}{section.10.4}%
-\contentsline {section}{\numberline {10.5}Summary}{39}{section.10.5}%
-\contentsline {section}{\numberline {10.6}Review Questions}{40}{section.10.6}%
-\contentsline {subsection}{\numberline {10.6.1}Multiple Choice Questions}{40}{subsection.10.6.1}%
-\contentsline {subsection}{\numberline {10.6.2}Answers to MCQs}{41}{subsection.10.6.2}%
-\contentsline {chapter}{\numberline {11}Transformers, RAG, LLMs, and Semantic Search}{42}{chapter.11}%
-\contentsline {section}{\numberline {11.1}Introduction}{42}{section.11.1}%
-\contentsline {section}{\numberline {11.2}The Transformer Architecture}{42}{section.11.2}%
-\contentsline {section}{\numberline {11.3}Cross-Encoder Reranking}{42}{section.11.3}%
-\contentsline {section}{\numberline {11.4}Retrieval-Augmented Generation (RAG)}{43}{section.11.4}%
-\contentsline {subsection}{\numberline {11.4.1}The RAG Pipeline}{43}{subsection.11.4.1}%
-\contentsline {subsection}{\numberline {11.4.2}Architectural Challenges in RAG}{43}{subsection.11.4.2}%
-\contentsline {section}{\numberline {11.5}Summary}{43}{section.11.5}%
-\contentsline {section}{\numberline {11.6}Review Questions}{43}{section.11.6}%
-\contentsline {subsection}{\numberline {11.6.1}Multiple Choice Questions}{43}{subsection.11.6.1}%
-\contentsline {subsection}{\numberline {11.6.2}Answers to MCQs}{45}{subsection.11.6.2}%
-\contentsline {chapter}{\numberline {12}Scalability, Consistency, Distributed Operations, and Hardware}{46}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Introduction}{46}{section.12.1}%
-\contentsline {section}{\numberline {12.2}Sharding and Partitioning}{46}{section.12.2}%
-\contentsline {section}{\numberline {12.3}Replication and Query Throughput}{46}{section.12.3}%
-\contentsline {section}{\numberline {12.4}Distributed Consistency}{47}{section.12.4}%
-\contentsline {section}{\numberline {12.5}Modern Hardware Architectures}{47}{section.12.5}%
-\contentsline {subsection}{\numberline {12.5.1}Non-Volatile Memory Express (NVMe) and SSDs}{47}{subsection.12.5.1}%
-\contentsline {subsection}{\numberline {12.5.2}DAX and Persistent Memory}{47}{subsection.12.5.2}%
-\contentsline {section}{\numberline {12.6}Summary}{47}{section.12.6}%
-\contentsline {section}{\numberline {12.7}Review Questions}{47}{section.12.7}%
-\contentsline {subsection}{\numberline {12.7.1}Multiple Choice Questions}{47}{subsection.12.7.1}%
-\contentsline {subsection}{\numberline {12.7.2}Answers to MCQs}{49}{subsection.12.7.2}%
-\contentsline {chapter}{\numberline {13}Metadata, Provenance, Privacy, Security, and Governance}{50}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Introduction}{50}{section.13.1}%
-\contentsline {section}{\numberline {13.2}The Anatomy of Metadata}{50}{section.13.2}%
-\contentsline {section}{\numberline {13.3}Provenance in Modern RAG Pipelines}{50}{section.13.3}%
-\contentsline {section}{\numberline {13.4}Privacy and Access Control}{51}{section.13.4}%
-\contentsline {section}{\numberline {13.5}Security Vulnerabilities in ML-Driven IR}{51}{section.13.5}%
-\contentsline {section}{\numberline {13.6}Governance and Compliance}{51}{section.13.6}%
-\contentsline {section}{\numberline {13.7}Summary}{51}{section.13.7}%
-\contentsline {section}{\numberline {13.8}Review Questions}{52}{section.13.8}%
-\contentsline {subsection}{\numberline {13.8.1}Multiple Choice Questions}{52}{subsection.13.8.1}%
-\contentsline {subsection}{\numberline {13.8.2}Answers to MCQs}{53}{subsection.13.8.2}%
-\contentsline {chapter}{\numberline {A}Comprehensive Examination Question Bank}{54}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Introduction}{54}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Domain 1: Search Architecture and Text Processing}{54}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Domain 2: Ranking Models and Mathematics}{55}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Domain 3: Storage Systems and Algorithms}{55}{section.A.4}%
-\contentsline {section}{\numberline {A.5}Domain 4: Distributed Systems and RAG Architecture}{55}{section.A.5}%
-\contentsline {chapter}{\numberline {B}Practical Labs and Systems Architecture Exercises}{57}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Introduction}{57}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Lab 1: Evaluating the Limits of BM25 Parameterization}{57}{section.B.2}%
-\contentsline {section}{\numberline {B.3}Lab 2: I/O Subsystem Thrashing with \texttt {fio}}{58}{section.B.3}%
-\contentsline {section}{\numberline {B.4}Lab 3: Building an Approximate Nearest Neighbor Graph (FAISS)}{58}{section.B.4}%
-\contentsline {section}{\numberline {B.5}Lab 4: The Minimal RAG Orchestrator}{59}{section.B.5}%
-\contentsline {chapter}{Bibliography}{61}{appendix*.4}%
+\contentsline {section}{Instructor Guide}{5}{section*.9}%
+\contentsline {chapter}{\numberline {2}Text Processing and Classical Indexing}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}The Inverted Index Architecture}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Corpus Preprocessing Pipeline}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Tokenization and Normalization}{7}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Stemming and Lemmatization}{8}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Advanced Indexing Concepts}{8}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Fielded and Passage Indexing}{8}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Skip Pointers}{8}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Summary}{8}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Review Questions}{9}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Multiple Choice Questions}{9}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Answers to MCQs}{10}{subsection.2.6.2}%
+\contentsline {section}{Instructor Guide}{10}{section*.10}%
+\contentsline {chapter}{\numberline {3}Classical IR Models and Ranking}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Boolean and Extended Boolean Retrieval}{12}{section.3.2}%
+\contentsline {section}{\numberline {3.3}The Vector Space Model (VSM)}{12}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}TF-IDF Weighting}{12}{subsection.3.3.1}%
+\contentsline {section}{\numberline {3.4}Probabilistic Models and Okapi BM25}{13}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Language Modeling for IR}{13}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Summary}{14}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Review Questions}{14}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Multiple Choice Questions}{14}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Answers to MCQs}{15}{subsection.3.7.2}%
+\contentsline {section}{Instructor Guide}{16}{section*.11}%
+\contentsline {chapter}{\numberline {4}Evaluation, Experimentation, and Benchmarks}{17}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{17}{section.4.1}%
+\contentsline {section}{\numberline {4.2}The Cranfield Paradigm}{17}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Core Evaluation Metrics}{17}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Set-Based Metrics (Unranked)}{17}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Rank-Aware Metrics}{18}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Benchmarks and The Generalization Problem}{18}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Summary}{18}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Review Questions}{19}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Multiple Choice Questions}{19}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Answers to MCQs}{20}{subsection.4.6.2}%
+\contentsline {section}{Instructor Guide}{20}{section*.12}%
+\contentsline {chapter}{\numberline {5}Query Processing, Compression, and Approximate Retrieval}{22}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{22}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Index Compression Techniques}{22}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Delta Encoding}{22}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Variable-Byte (VByte) and Bit-Aligned Encodings}{22}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Dynamic Pruning (Early Termination)}{22}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Approximate Nearest Neighbor (ANN) Search}{23}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Inverted File Index (IVF)}{23}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Hierarchical Navigable Small World (HNSW) Graphs}{23}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Summary}{23}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Review Questions}{23}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Multiple Choice Questions}{23}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Answers to MCQs}{25}{subsection.5.6.2}%
+\contentsline {section}{Instructor Guide}{25}{section*.13}%
+\contentsline {chapter}{\numberline {6}Core Storage Data Structures and Storage Engines}{27}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{27}{section.6.1}%
+\contentsline {section}{\numberline {6.2}The I/O Bottleneck}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}B-Trees}{27}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Log-Structured Merge-Trees (LSM-Trees)}{27}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Architecture of an LSM-Tree}{28}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Write and Read Amplification}{28}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}Probabilistic Checks: Bloom Filters}{28}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Storage Structure Comparison}{28}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Summary}{30}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Review Questions}{30}{section.6.8}%
+\contentsline {subsection}{\numberline {6.8.1}Multiple Choice Questions}{30}{subsection.6.8.1}%
+\contentsline {subsection}{\numberline {6.8.2}Answers to MCQs}{31}{subsection.6.8.2}%
+\contentsline {section}{Instructor Guide}{32}{section*.15}%
+\contentsline {chapter}{\numberline {7}Databases, File Systems, and Local Persistence}{33}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Introduction}{33}{section.7.1}%
+\contentsline {section}{\numberline {7.2}File System Architecture}{33}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Prominent Local File Systems}{33}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Memory-Mapped I/O (mmap)}{34}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Journaling and Durability}{34}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Summary}{34}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Review Questions}{34}{section.7.7}%
+\contentsline {subsection}{\numberline {7.7.1}Multiple Choice Questions}{34}{subsection.7.7.1}%
+\contentsline {subsection}{\numberline {7.7.2}Answers to MCQs}{36}{subsection.7.7.2}%
+\contentsline {section}{Instructor Guide}{36}{section*.16}%
+\contentsline {chapter}{\numberline {8}Distributed and Cloud Storage Systems}{38}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Introduction}{38}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Storage Abstractions}{38}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Replication and Fault Domains}{38}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Consistency and the CAP Theorem}{39}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Summary}{39}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Review Questions}{39}{section.8.6}%
+\contentsline {subsection}{\numberline {8.6.1}Multiple Choice Questions}{39}{subsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.6.2}Answers to MCQs}{41}{subsection.8.6.2}%
+\contentsline {section}{Instructor Guide}{41}{section*.17}%
+\contentsline {chapter}{\numberline {9}Neural IR, Embeddings, and Dense Retrieval}{43}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Introduction}{43}{section.9.1}%
+\contentsline {section}{\numberline {9.2}The Bi-Encoder Architecture}{43}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Contrastive Learning and InfoNCE}{43}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Advanced Training: Hard Negative Mining}{44}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Summary}{44}{section.9.5}%
+\contentsline {section}{\numberline {9.6}Review Questions}{44}{section.9.6}%
+\contentsline {subsection}{\numberline {9.6.1}Multiple Choice Questions}{44}{subsection.9.6.1}%
+\contentsline {subsection}{\numberline {9.6.2}Answers to MCQs}{46}{subsection.9.6.2}%
+\contentsline {section}{Instructor Guide}{46}{section*.18}%
+\contentsline {chapter}{\numberline {10}Hybrid Retrieval, Vector Databases, and Serving Systems}{48}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Introduction}{48}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Vector Databases}{48}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Metadata Filtering}{48}{subsection.10.2.1}%
+\contentsline {section}{\numberline {10.3}Hybrid Fusion Techniques}{49}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Late Interaction (ColBERT)}{49}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Summary}{49}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Review Questions}{50}{section.10.6}%
+\contentsline {subsection}{\numberline {10.6.1}Multiple Choice Questions}{50}{subsection.10.6.1}%
+\contentsline {subsection}{\numberline {10.6.2}Answers to MCQs}{51}{subsection.10.6.2}%
+\contentsline {section}{Instructor Guide}{51}{section*.19}%
+\contentsline {chapter}{\numberline {11}Transformers, RAG, LLMs, and Semantic Search}{53}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Introduction}{53}{section.11.1}%
+\contentsline {section}{\numberline {11.2}The Transformer Architecture}{53}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Cross-Encoder Reranking}{53}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Retrieval-Augmented Generation (RAG)}{54}{section.11.4}%
+\contentsline {subsection}{\numberline {11.4.1}The RAG Pipeline}{54}{subsection.11.4.1}%
+\contentsline {subsection}{\numberline {11.4.2}Architectural Challenges in RAG}{54}{subsection.11.4.2}%
+\contentsline {section}{\numberline {11.5}Summary}{54}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Review Questions}{54}{section.11.6}%
+\contentsline {subsection}{\numberline {11.6.1}Multiple Choice Questions}{54}{subsection.11.6.1}%
+\contentsline {subsection}{\numberline {11.6.2}Answers to MCQs}{56}{subsection.11.6.2}%
+\contentsline {section}{Instructor Guide}{56}{section*.20}%
+\contentsline {chapter}{\numberline {12}Scalability, Consistency, Distributed Operations, and Hardware}{58}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Introduction}{58}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Sharding and Partitioning}{58}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Replication and Query Throughput}{58}{section.12.3}%
+\contentsline {section}{\numberline {12.4}Distributed Consistency}{59}{section.12.4}%
+\contentsline {section}{\numberline {12.5}Modern Hardware Architectures}{59}{section.12.5}%
+\contentsline {subsection}{\numberline {12.5.1}Non-Volatile Memory Express (NVMe) and SSDs}{59}{subsection.12.5.1}%
+\contentsline {subsection}{\numberline {12.5.2}DAX and Persistent Memory}{59}{subsection.12.5.2}%
+\contentsline {section}{\numberline {12.6}Summary}{59}{section.12.6}%
+\contentsline {section}{\numberline {12.7}Review Questions}{59}{section.12.7}%
+\contentsline {subsection}{\numberline {12.7.1}Multiple Choice Questions}{59}{subsection.12.7.1}%
+\contentsline {subsection}{\numberline {12.7.2}Answers to MCQs}{61}{subsection.12.7.2}%
+\contentsline {section}{Instructor Guide}{61}{section*.21}%
+\contentsline {chapter}{\numberline {13}Metadata, Provenance, Privacy, Security, and Governance}{63}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Introduction}{63}{section.13.1}%
+\contentsline {section}{\numberline {13.2}The Anatomy of Metadata}{63}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Provenance in Modern RAG Pipelines}{63}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Privacy and Access Control}{64}{section.13.4}%
+\contentsline {section}{\numberline {13.5}Security Vulnerabilities in ML-Driven IR}{64}{section.13.5}%
+\contentsline {section}{\numberline {13.6}Governance and Compliance}{64}{section.13.6}%
+\contentsline {section}{\numberline {13.7}Summary}{64}{section.13.7}%
+\contentsline {section}{\numberline {13.8}Review Questions}{65}{section.13.8}%
+\contentsline {subsection}{\numberline {13.8.1}Multiple Choice Questions}{65}{subsection.13.8.1}%
+\contentsline {subsection}{\numberline {13.8.2}Answers to MCQs}{66}{subsection.13.8.2}%
+\contentsline {section}{Instructor Guide}{66}{section*.22}%
+\contentsline {chapter}{\numberline {14}IPFS and Content-Addressed Storage for Information Retrieval}{68}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Introduction}{68}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Location-Addressing vs.\ Content-Addressing}{68}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Content Identifiers (CIDs)}{69}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}Computing a CID in Python}{69}{subsection.14.3.1}%
+\contentsline {section}{\numberline {14.4}Merkle Directed Acyclic Graphs (Merkle DAGs)}{69}{section.14.4}%
+\contentsline {subsection}{\numberline {14.4.1}UnixFS Layer}{69}{subsection.14.4.1}%
+\contentsline {section}{\numberline {14.5}IPFS Architecture}{70}{section.14.5}%
+\contentsline {subsection}{\numberline {14.5.1}libp2p: The Networking Layer}{70}{subsection.14.5.1}%
+\contentsline {subsection}{\numberline {14.5.2}Kademlia DHT: Routing and Discovery}{70}{subsection.14.5.2}%
+\contentsline {subsection}{\numberline {14.5.3}BitSwap: Block Exchange}{70}{subsection.14.5.3}%
+\contentsline {section}{\numberline {14.6}IPNS: Mutable Pointers in an Immutable System}{71}{section.14.6}%
+\contentsline {section}{\numberline {14.7}IPFS as a Storage Backend for IR Systems}{71}{section.14.7}%
+\contentsline {subsection}{\numberline {14.7.1}Corpus Archival and Reproducibility}{71}{subsection.14.7.1}%
+\contentsline {subsection}{\numberline {14.7.2}Decentralized Document Store}{71}{subsection.14.7.2}%
+\contentsline {subsection}{\numberline {14.7.3}Provenance in RAG Pipelines}{71}{subsection.14.7.3}%
+\contentsline {section}{\numberline {14.8}Filecoin: Incentivized Decentralized Storage}{71}{section.14.8}%
+\contentsline {section}{\numberline {14.9}Practical: Python with IPFS on Ubuntu}{72}{section.14.9}%
+\contentsline {subsection}{\numberline {14.9.1}Installation}{72}{subsection.14.9.1}%
+\contentsline {subsection}{\numberline {14.9.2}Adding and Retrieving Documents}{72}{subsection.14.9.2}%
+\contentsline {subsection}{\numberline {14.9.3}Building a CID-based Inverted Index}{72}{subsection.14.9.3}%
+\contentsline {subsection}{\numberline {14.9.4}Pinning for Persistent Availability}{73}{subsection.14.9.4}%
+\contentsline {section}{\numberline {14.10}Integration with Vector Databases and RAG}{73}{section.14.10}%
+\contentsline {subsection}{\numberline {14.10.1}IPFS-Backed Chunk Store for RAG}{73}{subsection.14.10.1}%
+\contentsline {section}{\numberline {14.11}Limitations and Deployment Considerations}{74}{section.14.11}%
+\contentsline {section}{\numberline {14.12}Summary}{75}{section.14.12}%
+\contentsline {section}{\numberline {14.13}Review Questions}{75}{section.14.13}%
+\contentsline {subsection}{\numberline {14.13.1}Multiple Choice Questions}{75}{subsection.14.13.1}%
+\contentsline {subsection}{\numberline {14.13.2}Answers to MCQs}{76}{subsection.14.13.2}%
+\contentsline {section}{Instructor Guide}{77}{section*.24}%
+\contentsline {chapter}{\numberline {A}Comprehensive Examination Question Bank}{79}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Introduction}{79}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Domain 1: Search Architecture and Text Processing}{79}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Domain 2: Ranking Models and Mathematics}{80}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Domain 3: Storage Systems and Algorithms}{80}{section.A.4}%
+\contentsline {section}{\numberline {A.5}Domain 4: Distributed Systems and RAG Architecture}{80}{section.A.5}%
+\contentsline {chapter}{\numberline {B}Practical Labs and Systems Architecture Exercises}{82}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Introduction}{82}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Lab 1: Evaluating the Limits of BM25 Parameterization}{82}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Lab 2: I/O Subsystem Thrashing with \texttt {fio}}{83}{section.B.3}%
+\contentsline {section}{\numberline {B.4}Lab 3: Building an Approximate Nearest Neighbor Graph (FAISS)}{83}{section.B.4}%
+\contentsline {section}{\numberline {B.5}Lab 4: The Minimal RAG Orchestrator}{84}{section.B.5}%
+\contentsline {chapter}{Capstone Recommendations}{86}{appendix*.25}%
+\contentsline {chapter}{Open Questions and Limitations}{87}{appendix*.26}%
+\contentsline {chapter}{Bibliography}{88}{appendix*.27}%

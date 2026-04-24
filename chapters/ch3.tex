@@ -144,3 +144,53 @@ Despite the advances in Deep Learning, BM25 remains extremely hard to beat on ze
 
 \subsection{Answers to MCQs}
 1. (c), 2. (b), 3. (b), 4. (c), 5. (b), 6. (b), 7. (a), 8. (c), 9. (c), 10. (c)
+
+% ---- Instructor / Curriculum Guide ----
+\section*{Instructor Guide}
+\addcontentsline{toc}{section}{Instructor Guide}
+
+\textbf{Key Learning Objectives}
+\begin{enumerate}
+  \item Derive and interpret TF--IDF and BM25 quantitatively.
+  \item Explain the assumptions behind query likelihood and Dirichlet smoothing.
+  \item Compare first-stage ranking, reranking, and fusion.
+  \item Defend when a lexical baseline is the correct systems choice.
+\end{enumerate}
+
+\textbf{Suggested Subchapter Sequence}
+\begin{enumerate}
+  \item Boolean and Extended Boolean Retrieval
+  \item Vector-Space Model and Cosine Similarity
+  \item BM25 and Parameter Tuning
+  \item Language Modeling for IR
+  \item Learning to Rank and Multi-Stage Pipelines
+  \item Reciprocal Rank Fusion and Hybrid Combination
+\end{enumerate}
+
+\textbf{Recommended Textbooks and Papers}
+\begin{itemize}
+  \item Manning et al.~\cite{manning2008introir} for lexical ranking.
+  \item Craswell et al.~\cite{craswell2021msmarco} for MS MARCO and large-data-regime evaluation.
+\end{itemize}
+
+\textbf{Open-Source Tools and Libraries}
+\begin{itemize}
+  \item Lucene similarity modules.
+  \item Anserini / Pyserini for reproducible BM25 experiments.
+  \item Elasticsearch RRF and hybrid retrieval features.
+  \item Vespa ranking expressions.
+\end{itemize}
+
+\textbf{Representative Datasets and Benchmarks}
+\begin{itemize}
+  \item MS MARCO
+  \item TREC DL 2019--2023
+  \item BEIR zero-shot tasks
+\end{itemize}
+
+\textbf{Suggested Exercises and Projects}
+\begin{itemize}
+  \item Reproduce BM25 on MS MARCO or a BEIR subset.
+  \item Run an ablation over BM25 $k_1$ and $b$ parameters.
+  \item Implement reciprocal-rank fusion over two retrieval runs.
+\end{itemize}
