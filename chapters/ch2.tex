@@ -1,0 +1,147 @@
+\chapter{Text Processing and Classical Indexing}
+
+\section{Introduction}
+Before a retrieval model can rank documents, the unstructured text must be mapped into a structured format that allows for $O(1)$ or $O(\log N)$ term lookups. This chapter details the algorithmic transformation of a raw text corpus into an \textit{inverted index}, the foundational data structure of classical Information Retrieval.
+
+\section{The Inverted Index Architecture}
+The inverted index is universally utilized by systems such as Apache Lucene and Elasticsearch. It flips the standard document-to-term mapping into a term-to-document mapping.
+
+\begin{definition}[Inverted Index]
+An inverted index consists of two primary components:
+\begin{enumerate}
+    \item \textbf{Vocabulary (Dictionary):} A data structure (typically a B-tree or an FST - Finite State Transducer) containing all unique terms $t_i$ in the corpus.
+    \item \textbf{Postings Lists:} For each $t_i$ in the vocabulary, a linked list or array containing the document identifiers ($DocID$) where $t_i$ occurs, often augmented with payload data such as term frequencies ($tf$) and byte offsets.
+\end{enumerate}
+\end{definition}
+
+\begin{keyinsight}[Positional Indexes]
+To accommodate phrase queries (e.g., "Information Retrieval"), the postings list must also store the logical \textit{position} of the term within the document. This increases the index size substantially but is strictly necessary for modern search engine semantics.
+\end{keyinsight}
+
+\section{Corpus Preprocessing Pipeline}
+Raw bytes must be heavily processed before they enter the index.
+
+\subsection{Tokenization and Normalization}
+Tokenization splits the text into discrete lexical units (tokens). Normalization maps distinct tokens onto a single equivalence class.
+\begin{itemize}
+    \item \textbf{Case Folding:} Mapping all characters to lowercase.
+    \item \textbf{Accent Removal:} E.g., \textit{café} $\rightarrow$ \textit{cafe}.
+    \item \textbf{Stopword Removal:} Historically, highly frequent words (the, a, and) were removed to compress the index. Modern systems often retain them for accurate phrase matching, relying on compression algorithms instead.
+\end{itemize}
+
+\subsection{Stemming and Lemmatization}
+To solve vocabulary mismatch, we reduce words to their base forms.
+
+\textbf{Stemming:} A heuristic, rule-based approach (e.g., the Porter Stemmer). It often truncates suffixes.
+\begin{example}
+\textit{running}, \textit{runs}, \textit{runner} $\longrightarrow$ \textit{run}
+\end{example}
+While computationally cheap, stemming can cause precision issues by over-stemming (e.g., \textit{organization} $\rightarrow$ \textit{organ}).
+
+\textbf{Lemmatization:} Uses a full morphological analysis and vocabulary lookup to return the dictionary base form (lemma).
+\begin{example}
+\textit{was}, \textit{is}, \textit{are} $\longrightarrow$ \textit{be}
+\end{example}
+Lemmatization is slower but linguistically sound, preferred in domain-specific academic search.
+
+\section{Advanced Indexing Concepts}
+
+\subsection{Fielded and Passage Indexing}
+Modern documents are structured. A typical index handles fields (Title, Body, Abstract) independently. 
+Furthermore, very long documents degrade BM25's length normalization. \textit{Passage Indexing} segments a long document into overlapping semantic chunks (e.g., 256 words), storing and retrieving individual passages rather than the entire document.
+
+\subsection{Skip Pointers}
+To evaluate a boolean `AND` query, we intersect two postings lists. If the lists are length $M$ and $N$, the strictly linear time complexity is $O(M+N)$. 
+By adding \textit{skip pointers} every $\sqrt{L}$ elements in a list of length $L$, we can jump over blocks of non-matching DocIDs, substantially accelerating the intersection.
+
+\section{Summary}
+Text processing choices directly dictate the upper bound of a search engine's recall. A poorly tokenized index will fail to find matching documents regardless of how sophisticated the downstream ranking algorithm is. The inverted index remains a critical, highly optimized data structure even in the age of neural networks.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item Which data structure typically holds the Dictionary in modern implementations like Lucene to ensure fast prefix lookups?
+    \begin{enumerate}[label=(\alph*)]
+        \item Finite State Transducer (FST)
+        \item Linked List
+        \item Stack
+        \item Unsorted Array
+    \end{enumerate}
+    
+    \item What extra information must be added to a basic postings list to allow for phrase queries like "white house"?
+    \begin{enumerate}[label=(\alph*)]
+        \item PageRank score
+        \item Word positions within the document
+        \item Author metadata
+        \item The font size of the text
+    \end{enumerate}
+    
+    \item Which algorithm is an example of a heuristic, rule-based text reduction technique?
+    \begin{enumerate}[label=(\alph*)]
+        \item Word2Vec
+        \item Porter Stemmer
+        \item Dijkstra's Algorithm
+        \item BERT
+    \end{enumerate}
+    
+    \item Why have search engines largely stopped aggressively removing stopwords?
+    \begin{enumerate}[label=(\alph*)]
+        \item Disk space is highly expensive now.
+        \item Stopwords are required for accurate phrase matching (e.g., "To be or not to be").
+        \item The OS prohibits deleting words.
+        \item Stopwords increase the ranking of a page on Google.
+    \end{enumerate}
+    
+    \item In postings list intersection, skip pointers allow the system to:
+    \begin{enumerate}[label=(\alph*)]
+        \item Skip reading the hard drive.
+        \item Jump over irrelevant DocIDs in logarithmic/sub-linear time.
+        \item Skip the tokenization phase entirely.
+        \item Increase the frequency of matched terms.
+    \end{enumerate}
+    
+    \item What is the primary difference between stemming and lemmatization?
+    \begin{enumerate}[label=(\alph*)]
+        \item Stemming uses linguistic analysis; lemmatization uses blind heuristics.
+        \item Lemmatization uses linguistic dictionary analysis; stemming uses truncation rules.
+        \item Stemming only applies to nouns.
+        \item Lemmatization only applies to verbs.
+    \end{enumerate}
+    
+    \item Passage indexing is primarily used to:
+    \begin{enumerate}[label=(\alph*)]
+        \item Bypass paywalls.
+        \item Prevent long documents from skewing relevance scores by splitting them into smaller chunks.
+        \item Save dictionary space.
+        \item Encrypt the documents.
+    \end{enumerate}
+    
+    \item In an inverted index, the mapping direction is strictly:
+    \begin{enumerate}[label=(\alph*)]
+        \item Term $\rightarrow$ List of Documents
+        \item Document $\rightarrow$ List of Terms
+        \item Query $\rightarrow$ User
+        \item Term $\rightarrow$ Term
+    \end{enumerate}
+    
+    \item "Over-stemming" occurs when:
+    \begin{enumerate}[label=(\alph*)]
+        \item The CPU gets too hot.
+        \item Two different words with different meanings are stemmed to the same root (e.g. organization and organ).
+        \item The word isn't stemmed at all.
+        \item The stemmer crashes.
+    \end{enumerate}
+    
+    \item Normalization of the word 'CaF\'{e}' typically produces:
+    \begin{enumerate}[label=(\alph*)]
+        \item coffee
+        \item cafe
+        \item CaF
+        \item restaurant
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (a), 2. (b), 3. (b), 4. (b), 5. (b), 6. (b), 7. (b), 8. (a), 9. (b), 10. (b)

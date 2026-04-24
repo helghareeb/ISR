@@ -1,0 +1,140 @@
+\chapter{Core Storage Data Structures and Storage Engines}
+
+\section{Introduction}
+Information retrieval systems rely entirely on fundamental database storage engines to persist the inverted index and vector data to disk. To scale indexing linearly, one must transition from simple in-memory data structures to disk-optimized access paths.
+
+\section{The I/O Bottleneck}
+Disk storage, whether HDD or SSD, reads and writes in blocks (e.g., 4KB pages). Algorithm efficiency at the disk level is not measured by Big O CPU operations, but by the number of disk Page Accesses (I/O operations).
+
+\section{B-Trees}
+The B-Tree (and its modern variant, the B+ Tree) is the cornerstone of traditional relational databases (like PostgreSQL).
+
+\begin{definition}[B+ Tree]
+A B+ Tree is a self-balancing tree data structure that maintains sorted data and allows searches, sequential access, insertions, and deletions in logarithmic time. In a B+ tree, all data records are stored entirely at the leaf nodes, while internal nodes simply store routing keys.
+\end{definition}
+
+\textbf{Strengths:} Highly optimized for read-heavy workloads and exact range queries (e.g., "Find documents published between 2020 and 2025").\\
+\textbf{Weaknesses:} Random writes cause page splits and substantial disk fragmentation. B-trees struggle heavily under massive write-throughput (e.g., streaming ingestion of a Twitter firehose).
+
+\section{Log-Structured Merge-Trees (LSM-Trees)}
+Modern search engines (like Elasticsearch via Lucene, or vector databases using RocksDB) utilize LSM-Trees to handle extreme ingestion speeds.
+
+\begin{keyinsight}[LSM-Tree Philosophy]
+Sequential disk writes are magnitudes faster than random disk writes. The LSM-Tree converts all random writes into sequential appends.
+\end{keyinsight}
+
+\subsection{Architecture of an LSM-Tree}
+\begin{enumerate}
+    \item \textbf{MemTable (In-Memory Buffer):} New documents/tokens are inserted into a sorted memory structure (e.g., a Red-Black tree).
+    \item \textbf{Flush to SSTable:} Once the MemTable reaches a size limit (e.g., 64MB), it is sequentially flushed to disk as an immutable \textit{Sorted String Table (SSTable)}.
+    \item \textbf{Compaction:} Over time, disk accumulates many SSTables. A background process periodically merge-sorts overlapping SSTables into new, larger ones, deleting the old files. This reclaims space and accelerates reads.
+\end{enumerate}
+
+\subsection{Write and Read Amplification}
+\begin{itemize}
+    \item \textbf{Write Amplification:} The ratio of bytes physically written to disk versus bytes logically written to the database. Compaction heavily increases write amplification because data is re-written multiple times.
+    \item \textbf{Read Amplification:} To find a key, the system must check the MemTable and potentially several SSTables on disk, reading more blocks than strictly necessary.
+\end{itemize}
+
+\section{Probabilistic Checks: Bloom Filters}
+To mitigate Read Amplification in LSM-trees, we must avoid searching an SSTable if the key is not in it.
+\begin{definition}[Bloom Filter]
+A space-efficient probabilistic data structure used to test set membership. 
+\begin{itemize}
+    \item If it returns \textbf{False}: The key is \textbf{definitely not} present.
+    \item If it returns \textbf{True}: The key \textbf{might} be present (a false positive).
+\end{itemize}
+\end{definition}
+By keeping a small Bloom filter in RAM for each SSTable, the engine avoids expensive disk reads for negative queries.
+
+\section{Summary}
+Building a search engine requires picking the right storage engine. B-trees heavily prioritize highly structured point lookups and range scans. LSM-trees optimize for torrential write ingestion and form the bedrock of distributed indexing systems.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item Why are traditional Binary Search Trees (like AVL or Red-Black trees) poor choices for on-disk database storage?
+    \begin{enumerate}[label=(\alph*)]
+        \item They cannot handle integers.
+        \item They are not page-aware, causing massive I/O overhead due to random disk reads for every node traversal.
+        \item They use too much CPU.
+        \item They cannot be compressed.
+    \end{enumerate}
+    
+    \item In a B+ Tree, where is the actual data (or pointers to the actual data) strictly located?
+    \begin{enumerate}[label=(\alph*)]
+        \item In the root node.
+        \item Distributed equally among all internal routing nodes.
+        \item Only at the leaf nodes.
+        \item In an external text file.
+    \end{enumerate}
+    
+    \item Which operation is inherently problematic for a massive, disk-backed B-Tree?
+    \begin{enumerate}[label=(\alph*)]
+        \item Reading a single key.
+        \item Finding all keys between A and M.
+        \item A high-throughput stream of random insertions.
+        \item Checking the tree depth.
+    \end{enumerate}
+    
+    \item The primary heuristic advantage of an LSM-Tree over a B-Tree is:
+    \begin{enumerate}[label=(\alph*)]
+        \item It converts all random inserts into fast, sequential appends.
+        \item It natively supports SQL joins.
+        \item It uses no RAM.
+        \item It encrypts the data automatically.
+    \end{enumerate}
+    
+    \item What is an SSTable (Sorted String Table) in the context of an LSM-Tree?
+    \begin{enumerate}[label=(\alph*)]
+        \item An immutable file on disk containing a sorted sequence of key-value pairs.
+        \item A mutable buffer living entirely in RAM.
+        \item A lookup array for encryption keys.
+        \item A GUI interface for databases.
+    \end{enumerate}
+    
+    \item What background process in an LSM-Tree reclaims deleted space and improves read performance?
+    \begin{enumerate}[label=(\alph*)]
+        \item MapReduce
+        \item Backpropagation
+        \item Compaction (Merge-Sort)
+        \item HNSW
+    \end{enumerate}
+    
+    \item What is "Write Amplification"?
+    \begin{enumerate}[label=(\alph*)]
+        \item Using a compiler to increase code size.
+        \item The phenomenon where 1 MB of application data causes multiple MBs of physical disk writes over its lifecycle due to compaction.
+        \item Expanding a compressed index into RAM.
+        \item An electrical fault in an SSD.
+    \end{enumerate}
+    
+    \item A Bloom Filter is guaranteed to never produce:
+    \begin{enumerate}[label=(\alph*)]
+        \item A false positive.
+        \item A false negative.
+        \item A true positive.
+        \item A true negative.
+    \end{enumerate}
+    
+    \item If a Bloom filter returns "True" for the query term "Artificial", the database must:
+    \begin{enumerate}[label=(\alph*)]
+        \item Immediately return the term to the user.
+        \item Delete the term.
+        \item Proceed to read the actual SSTable block from disk to verify the term is actually there.
+        \item Return a 404 error.
+    \end{enumerate}
+    
+    \item Which popular embedded key-value store, developed by Facebook, is based heavily on LSM-Tree architecture and is used in many vector databases?
+    \begin{enumerate}[label=(\alph*)]
+        \item SQLite
+        \item RocksDB
+        \item PostgreSQL
+        \item Neo4j
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (c), 4. (a), 5. (a), 6. (c), 7. (b), 8. (b), 9. (c), 10. (b)

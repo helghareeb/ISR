@@ -1,0 +1,134 @@
+\chapter{Hybrid Retrieval, Vector Databases, and Serving Systems}
+
+\section{Introduction}
+While dense retrieval is highly effective at capturing semantic meaning, it often struggles with exact keyword matching (e.g., retrieving specific part numbers, acronyms, or names). Modern serving systems employ \textbf{Hybrid Retrieval}, running lexical and dense searches in parallel and merging the results. To manage these dense embeddings in production, specialized \textbf{Vector Databases} map vectors to scalable disk storage.
+
+\section{Vector Databases}
+A Vector Database (VDB) is fundamentally different from a relational database. It is optimized surrounding the Approximate Nearest Neighbor (ANN) index.
+
+\begin{keyinsight}[Native Vector Stores vs. Extensions]
+A \textit{native} vector database (like Milvus, Qdrant, or Pinecone) is built from the ground up around ANN graphs (like HNSW), optimizing memory caching for vectors. A \textit{vector extension} (like pgvector for PostgreSQL or Elasticsearch Dense Vectors) bolsters an existing system, allowing for seamless SQL joins and ACID transactions at the cost of ultimate scale.
+\end{keyinsight}
+
+\subsection{Metadata Filtering}
+Real-world queries are rarely just text. They have constraints: "Find documents about Machine Learning \textit{published after 2023}". 
+VDBs must perform \textbf{Metadata Filtering}.
+\begin{itemize}
+    \item \textbf{Pre-filtering:} Evaluate the SQL-like metadata constraints first, passing only the matching IDs to the ANN search. Danger: If the filter is highly restrictive (e.g., matching only 5 documents out of 10 million), the ANN search fails catastrophically because the dense clusters are completely bypassed.
+    \item \textbf{Post-filtering:} Perform ANN search first to get $K$ vectors, then filter out those that don't match metadata. Danger: If the filter excludes many results, the final returned set might be empty, requiring the system to recursively search deeper.
+    \item \textbf{Single-stage (Filtered HNSW):} The state-of-the-art approach integrates the bitmask filter directly into the graph traversal logic of the ANN index.
+\end{itemize}
+
+\section{Hybrid Fusion Techniques}
+How do we mathematically merge a BM25 ranking and a Dense ranking? The scores are completely incompatible (BM25 is unbounded, Cosine is between -1 and 1).
+
+\begin{definition}[Reciprocal Rank Fusion - RRF]
+RRF ignores the raw scores entirely and merges lists based strictly on the rank position.
+$$ \text{score}_{RRF}(d) = \sum_{r \in R} \frac{1}{k + \text{rank}_r(d)} $$
+Where:
+\begin{itemize}
+    \item $R$ is the set of rankers (e.g., \{BM25, Dense\}).
+    \item $\text{rank}_r(d)$ is the position of document $d$ in the list provided by ranker $r$.
+    \item $k$ is a smoothing constant (commonly set to 60) that flattens out the reciprocal curve, penalizing documents that drop out of the top 10 without erasing their contribution.
+\end{itemize}
+\end{definition}
+
+Another approach is \textbf{Convex Combination} (Linear Interpolation), where scores are explicitly normalized (e.g., Min-Max normalization) and combined:
+$$ \text{score}_{Hybrid}(d) = \alpha \cdot \text{norm}( \text{score}_{Dense}(d) ) + (1-\alpha) \cdot \text{norm}( \text{score}_{BM25}(d) ) $$
+Finding the optimal $\alpha$ requires careful tuning on a validation set.
+
+\section{Late Interaction (ColBERT)}
+Bi-Encoders compress an entire document into a \textit{single} vector, which creates an information bottleneck. \textbf{ColBERT} (Contextualized Late Interaction over BERT) introduces the Late Interaction paradigm.
+Instead of one vector per document, ColBERT stores one vector for \textit{every token} in the document. During search, the query token vectors perform a highly parallelized "MaxSim" operation against the document token vectors. It fundamentally bridges the gap between the speed of Bi-Encoders and the extreme accuracy of Cross-Encoders.
+
+\section{Summary}
+In enterprise systems, there is no "one true retrieval model." Hybrid search is the industry standard because it guarantees a strong baseline (Lexical) while allowing semantic expansion (Dense). Vector databases provide the infrastructure necessary to make this hybrid pipeline observable, scalable, and manageable.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What is the main reason production systems prefer Hybrid Retrieval over purely dense retrieval?
+    \begin{enumerate}[label=(\alph*)]
+        \item Because dense models are strictly worse than BM25 in all cases.
+        \item Because dense models often fail on exact keyword matches, acronyms, and out-of-domain terms.
+        \item Because hybrid retrieval uses zero electricity.
+        \item Because BM25 is a deep learning model.
+    \end{enumerate}
+    
+    \item Reciprocal Rank Fusion (RRF) merges results from different models by relying on:
+    \begin{enumerate}[label=(\alph*)]
+        \item The raw relevance scores of the models.
+        \item The normalized cosine distances.
+        \item The relative rank (position) of the document in each list.
+        \item The length of the document.
+    \end{enumerate}
+    
+    \item What is a major danger of "Pre-filtering" metadata in a Vector Database?
+    \begin{enumerate}[label=(\alph*)]
+        \item It can bypass the structural logic of the ANN graph, resulting in zero dense vector matches if the metadata constraint is extremely restrictive.
+        \item It requires quantum computing hardware.
+        \item It transforms text into Japanese.
+        \item It automatically deletes the database.
+    \end{enumerate}
+    
+    \item In the RRF equation, what is the purpose of the constant $k$ (typically set to 60)?
+    \begin{enumerate}[label=(\alph*)]
+        \item It completely ignores the top 10 results.
+        \item It acts as a smoothing factor to prevent the rank #1 result from dominating the summation too heavily compared to rank #5.
+        \item It restricts the results to 60 pages.
+        \item It multiplies the BM25 score.
+    \end{enumerate}
+    
+    \item Which technology is considered a "Vector Extension" to an existing traditional database?
+    \begin{enumerate}[label=(\alph*)]
+        \item Qdrant
+        \item Pinecone
+        \item Milvus
+        \item pgvector
+    \end{enumerate}
+    
+    \item The Convex Combination approach to hybrid retrieval requires:
+    \begin{enumerate}[label=(\alph*)]
+        \item Only the BM25 score.
+        \item Normalization algorithms (like Min-Max) to mathematically align the unbound BM25 scores with bounded dense scores.
+        \item Writing the vectors to a tape drive.
+        \item Turning off the internet.
+    \end{enumerate}
+    
+    \item What architectural bottleneck does ColBERT (Late Interaction) solve?
+    \begin{enumerate}[label=(\alph*)]
+        \item It solves the issue of compressing an entire long document into a single vector by storing an embedding for every single token.
+        \item It replaces the GPU with a CPU.
+        \item It compresses images inside PDFs.
+        \item It uses strict boolean logic instead of vectors.
+    \end{enumerate}
+    
+    \item How does ColBERT compute the final score between a query and a document?
+    \begin{enumerate}[label=(\alph*)]
+        \item Standard single vector dot product.
+        \item MaxSim: The sum of maximum similarities between each query token vector and the document's token vectors.
+        \item Random guessing.
+        \item Lexical character counting.
+    \end{enumerate}
+    
+    \item "Post-filtering" in a Vector DB evaluates metadata:
+    \begin{enumerate}[label=(\alph*)]
+        \item Simultaneously with the ANN search.
+        \item Before the ANN search begins.
+        \item After the ANN search has returned a limited set of $K$ candidate vectors.
+        \item By printing the results.
+    \end{enumerate}
+    
+    \item The state-of-the-art methodology for handling filters in Vector DBs is:
+    \begin{enumerate}[label=(\alph*)]
+        \item Single-stage (Filtered HNSW) where the bitmask is evaluated natively during graph traversal.
+        \item Deleting all metadata.
+        \item Forcing users to extract data to an Excel sheet.
+        \item Using only B-Trees.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (a), 4. (b), 5. (d), 6. (b), 7. (a), 8. (b), 9. (c), 10. (a)

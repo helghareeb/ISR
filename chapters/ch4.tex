@@ -1,0 +1,150 @@
+\chapter{Evaluation, Experimentation, and Benchmarks}
+
+\section{Introduction}
+Information Retrieval constitutes an empirical discipline. An algorithm's elegance must translate to measurable effectiveness. This chapter formalizes the offline evaluation of retrieval systems using rigorous metrics derived from human relevance judgments.
+
+\section{The Cranfield Paradigm}
+Modern evaluation methodologies stem from the Cranfield experiments (1960s), establishing the strict necessity of three components:
+\begin{enumerate}
+    \item \textbf{A Corpus:} A representative set of documents $D$.
+    \item \textbf{Topics/Information Needs:} A standardized set of queries $Q$.
+    \item \textbf{Relevance Judgments (Qrels):} A ground-truth mapping that defines relevance. Often binary $R(q, d) \in \{0, 1\}$ or graded $R(q, d) \in \{0, 1, 2, 3\}$.
+\end{enumerate}
+
+\section{Core Evaluation Metrics}
+A search engine typically retrieves a ranked list of $k$ documents. The evaluation evaluates the quality of this ranking.
+
+\subsection{Set-Based Metrics (Unranked)}
+Considering the set of retrieved documents as an unordered set:
+\begin{itemize}
+    \item \textbf{Precision ($P$):} The fraction of retrieved documents that are relevant. $P = \frac{|Relevant \cap Retrieved|}{|Retrieved|}$.
+    \item \textbf{Recall ($R$):} The fraction of all relevant documents successfully retrieved. $R = \frac{|Relevant \cap Retrieved|}{|Relevant|}$.
+    \item \textbf{F1-Measure:} The harmonic mean of P and R. $F_1 = 2 \cdot \frac{P \cdot R}{P + R}$.
+\end{itemize}
+
+\subsection{Rank-Aware Metrics}
+Users scan results top-down. The usefulness of a relevant document decays logarithmically with its rank.
+
+\begin{definition}[Mean Reciprocal Rank - MRR]
+For tasks where there is only one correct answer (e.g., QA or exact fact-finding), MRR looks at the rank $rank_i$ of the \textit{first} relevant document for query $i$:
+$$ \text{MRR} = \frac{1}{|Q|} \sum_{i=1}^{|Q|} \frac{1}{rank_i} $$
+\end{definition}
+
+\begin{definition}[Mean Average Precision - MAP]
+MAP evaluates the entire ranking. Average Precision (AveP) is the average of precision scores computed at the rank position of every relevant document.
+$$ \text{AveP} = \frac{\sum_{k=1}^{n} (P(k) \times rel(k))}{|Relevant\ Documents|} $$
+Where $rel(k)$ is an indicator variable equalling 1 if the item at rank $k$ is relevant, and 0 otherwise. MAP is simply the mean AveP over all queries.
+\end{definition}
+
+\begin{definition}[Normalized Discounted Cumulative Gain - nDCG]
+nDCG explicitly handles non-binary (graded) relevance (e.g., 0=Bad, 1=Fair, 2=Good, 3=Perfect). It applies a logarithmic discount to lower ranks.
+\begin{enumerate}
+    \item \textbf{DCG:} $ \text{DCG}_p = \sum_{i=1}^{p} \frac{2^{rel_i} - 1}{\log_2(i + 1)} $
+    \item \textbf{IDCG:} The max possible DCG assuming ideal (perfectly sorted) ranking.
+    \item \textbf{nDCG:} $\text{nDCG}_p = \frac{\text{DCG}_p}{\text{IDCG}_p} \in [0, 1]$.
+\end{enumerate}
+\end{definition}
+
+\section{Benchmarks and The Generalization Problem}
+Evaluating a neural network on its training domain is fundamentally flawed in IR.
+\begin{keyinsight}[Zero-Shot Generalization]
+The \textbf{BEIR} (Benchmarking-IR) framework was introduced because dense neural models (like DPR) exhibited catastrophic failures when tested on out-of-domain data. A robust system must generalize zero-shot to new vocabularies.
+\end{keyinsight}
+Major Benchmarks include:
+\begin{itemize}
+    \item \textbf{TREC DL:} Standardized passage ranking tracks.
+    \item \textbf{MS MARCO:} Microsoft's massive reading comprehension dataset, the bedrock of modern dense model training.
+    \item \textbf{LoTTE (Long-Tail Topic Extraction):} Tests retrieval on highly specific user forums.
+\end{itemize}
+
+\section{Summary}
+Evaluation drives IR research. Modern systems typically optimize for nDCG@10 (to capture user attention) and MRR@10 (for QA pipelines). However, quantitative metrics must be paired with latency tests; a model with perfect nDCG that takes 10 seconds per query is useless in production.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What are the three required components of the Cranfield evaluation paradigm?
+    \begin{enumerate}[label=(\alph*)]
+        \item Corpus, Queries, and Relevance Judgments (Qrels).
+        \item Neural Network, GPU, and RAM.
+        \item Index, Storage, and Ranking.
+        \item BM25, TF-IDF, and Cosine Similarity.
+    \end{enumerate}
+    
+    \item Precision answers the question:
+    \begin{enumerate}[label=(\alph*)]
+        \item Did I find all the relevant documents in the universe?
+        \item Of the documents my system returned, what fraction of them were actually useful?
+        \item How fast did my system return the first document?
+        \item What is the inverse document frequency?
+    \end{enumerate}
+    
+    \item Mean Reciprocal Rank (MRR) is the preferred metric when:
+    \begin{enumerate}[label=(\alph*)]
+        \item You are doing an exhaustive legal search where Recall is paramount.
+        \item You only care about finding the single correct answer to a factual question.
+        \item You have graded relevance documents (0-3).
+        \item You are measuring disk IO.
+    \end{enumerate}
+    
+    \item In nDCG, the "$2^{rel_i} - 1$" component in the numerator serves to:
+    \begin{enumerate}[label=(\alph*)]
+        \item Discount the score over log time.
+        \item Exponentially reward highly relevant documents over marginally relevant ones.
+        \item Normalize the equation.
+        \item Eliminate stopwords.
+    \end{enumerate}
+    
+    \item What is IDCG in the nDCG formula?
+    \begin{enumerate}[label=(\alph*)]
+        \item Intermediate Discounted Cumulative Gain
+        \item Ideal Discounted Cumulative Gain
+        \item Inductive Cumulative Gradient
+        \item Isolated Document Cluster Group
+    \end{enumerate}
+    
+    \item The BEIR benchmark specifically highlighted that:
+    \begin{enumerate}[label=(\alph*)]
+        \item BM25 is useless in modern search.
+        \item Neural networks struggle severely with Out-of-Domain, zero-shot generalizability compared to lexical models.
+        \item Storage systems are too slow.
+        \item RAG is factually incorrect.
+    \end{enumerate}
+    
+    \item Which prominent dataset is commonly used to train neural rankers today?
+    \begin{enumerate}[label=(\alph*)]
+        \item MS MARCO
+        \item Project Gutenberg
+        \item ImageNet
+        \item UCI Machine Learning Repo
+    \end{enumerate}
+    
+    \item Mean Average Precision (MAP) averages precision values calculated at what specific points?
+    \begin{enumerate}[label=(\alph*)]
+        \item At every 10th document.
+        \item Only at rank 1 and rank 10.
+        \item At the rank position of every relevant document.
+        \item Only for the top percentile.
+    \end{enumerate}
+    
+    \item F1-measure is the:
+    \begin{enumerate}[label=(\alph*)]
+        \item Arithmetic mean of precision and recall.
+        \item Harmonic mean of precision and recall.
+        \item Geometric mean of precision and recall.
+        \item Square root of precision.
+    \end{enumerate}
+    
+    \item If the first relevant document is found at rank 4, what is the Reciprocal Rank for that query?
+    \begin{enumerate}[label=(\alph*)]
+        \item 4
+        \item 0.25 (1/4)
+        \item 0.5
+        \item 1
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (a), 2. (b), 3. (b), 4. (b), 5. (b), 6. (b), 7. (a), 8. (c), 9. (b), 10. (b)

@@ -1,0 +1,130 @@
+\chapter{Scalability, Consistency, Distributed Operations, and Hardware}
+
+\section{Introduction}
+As query volumes increase and corpus sizes grow into the petabytes, a single monolithic search server fails. True Information Retrieval systems are massive, horizontally distributed computing architectures. This chapter explores how to partition indexes, maintain data consistency across nodes, and correctly leverage modern non-volatile memory hardware.
+
+\section{Sharding and Partitioning}
+To scale an index beyond the RAM and storage capacity of a single node, the inverted index and vector graphs must be split.
+
+\begin{definition}[Sharding]
+Sharding is the process of horizontally partitioning a database into smaller, faster, more easily managed parts called data shards.
+\end{definition}
+
+There are two primary paradigms in indexing sharding:
+\begin{itemize}
+    \item \textbf{Document-Partitioned Index (Local Index):} Documents are distributed across $N$ nodes. Each node builds an independent index solely for its local documents. During a query, a controller broadcasts the query to all nodes, waits for $N$ local top-$k$ results, and merges them (Scatter-Gather). This is highly scalable for ingestion and is the standard for web search.
+    \item \textbf{Term-Partitioned Index (Global Index):} The inverted index dictionary is split, so an entire postings list for a specific term lives on a single node. This optimizes query-time network traffic but makes indexing and updating complex documents extremely difficult because the document must be parsed and its terms scattered across the entire cluster.
+\end{itemize}
+
+\section{Replication and Query Throughput}
+While Sharding handles corpus size limits, Replication handles Query Volume limits (QPS - Queries Per Second) and High Availability. Every shard is written to a Primary node and copied to multiple Replica nodes. Load balancers distribute read requests across the replicas.
+
+\section{Distributed Consistency}
+Managing the timing of updates between Primary and Replica nodes introduces complexity.
+\begin{itemize}
+    \item \textbf{Synchronous Replication:} The primary node waits for all replicas to confirm they have saved the document before telling the user "success". This strictly guarantees Consistency but drastically increases latency and decreases Availability.
+    \item \textbf{Asynchronous Replication:} The primary node saves the document and immediately tells the user "success", while replicas update in the background. If the primary crashes before background sync, data is lost. It offers high throughput and Eventual Consistency.
+\end{itemize}
+Search engines invariably choose Eventual Consistency. Near Real-Time (NRT) search systems buffer new documents into RAM and periodically force a soft-commit that opens a new index segment for searching, creating an intentional, manageable consistency delay of roughly 1 second.
+
+\section{Modern Hardware Architectures}
+Software algorithms are fundamentally bounded by hardware topologies.
+
+\subsection{Non-Volatile Memory Express (NVMe) and SSDs}
+Traditional Hard Disk Drives (HDDs) have high seek times (milliseconds) due to spinning magnetic platters. B-trees were explicitly designed to minimize these physical seeks.
+Solid State Drives (SSDs) connected via NVMe interfaces allow massive parallel I/O and offer microsecond latency. NVMe changes the cost equation of LSM-trees versus B-trees, often reducing the penalty for Read Amplification because random reads are exceptionally fast.
+
+\subsection{DAX and Persistent Memory}
+Direct Access (DAX) file systems allow applications to memory-map (mmap) non-volatile persistent memory directly, bypassing the Linux Page Cache entirely. This eliminates the context-switching and buffer-copying overhead, effectively treating high-speed disk arrays directly as large, persistent RAM.
+
+\section{Summary}
+Operationalizing a search algorithm requires deep systems literacy. An IR engineer must choose between Document and Term partitioning, between Strong and Eventual consistency, and accurately align data structures to exploit parallel NVMe hardware architectures, all while avoiding the bottleneck of the network layer.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What is the standard sharding architecture used by modern web search engines like Elasticsearch?
+    \begin{enumerate}[label=(\alph*)]
+        \item Term-Partitioned Global Indexing.
+        \item Document-Partitioned Local Indexing with Scatter-Gather queries.
+        \item Complete replication without sharding.
+        \item Storing everything on a single NVMe drive.
+    \end{enumerate}
+    
+    \item What is the main advantage of Document-Partitioning over Term-Partitioning?
+    \begin{enumerate}[label=(\alph*)]
+        \item It eliminates all network traffic during queries.
+        \item It makes document ingestion and updating significantly easier and highly parallel.
+        \item It uses less overall hard drive space.
+        \item It generates grammatical text outputs.
+    \end{enumerate}
+    
+    \item In a Search Cluster, Replication primarily serves to increase High Availability and:
+    \begin{enumerate}[label=(\alph*)]
+        \item Hard drive latency
+        \item Query Throughput (QPS)
+        \item Electricity Usage
+        \item Write Amplification
+    \end{enumerate}
+    
+    \item Which replication strategy prioritizes writing speed and system availability over guaranteed immediate consistency?
+    \begin{enumerate}[label=(\alph*)]
+        \item Synchronous Replication
+        \item Asynchronous Replication
+        \item Mathematical Replication
+        \item No Replication
+    \end{enumerate}
+    
+    \item How do Near Real-Time (NRT) search engines handle consistency?
+    \begin{enumerate}[label=(\alph*)]
+        \item They enforce strict SQL constraints.
+        \item They utilize a soft-commit to memory buffers, deliberately accepting a small (e.g., 1-second) eventual consistency delay.
+        \item They only allow users to search once a day.
+        \item They disable replication completely.
+    \end{enumerate}
+    
+    \item What hardware advancement conceptually reduced the severe penalty of random disk reads, shifting the storage engine paradigm?
+    \begin{enumerate}[label=(\alph*)]
+        \item Faster network cables.
+        \item The SSD and NVMe standard.
+        \item Better cooling fans.
+        \item Smaller CPU sizes.
+    \end{enumerate}
+    
+    \item Scatter-Gather algorithms belong to what layer of the search execution topology?
+    \begin{enumerate}[label=(\alph*)]
+        \item The physical disk layer.
+        \item The routing and coordination layer.
+        \item The CSS styling layer.
+        \item The operating system kernel.
+    \end{enumerate}
+    
+    \item Direct Access (DAX) file systems improve performance primarily by:
+    \begin{enumerate}[label=(\alph*)]
+        \item Compressing the files down to bytes.
+        \item Allowing applications to bypass the standard Kernel Page Cache and map storage directly into memory spaces.
+        \item Using slower, more reliable disks.
+        \item Turning the storage over to the GPU.
+    \end{enumerate}
+    
+    \item A system employing Asynchronous Replication is highly susceptible to data loss if:
+    \begin{enumerate}[label=(\alph*)]
+        \item The user cancels their search request.
+        \item The Primary node crashes before it has transmitted its acknowledged writes to the Replica nodes.
+        \item The internet is too fast.
+        \item A user clicks refresh.
+    \end{enumerate}
+    
+    \item "Horizontal Scaling" refers to:
+    \begin{enumerate}[label=(\alph*)]
+        \item Buying a bigger, more expensive CPU.
+        \item Adding more commodity servers (nodes) to the cluster to handle increased load.
+        \item Turning the server rack on its side.
+        \item Increasing the physical size of the hard drive.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (b), 3. (b), 4. (b), 5. (b), 6. (b), 7. (b), 8. (b), 9. (b), 10. (b)

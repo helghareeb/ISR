@@ -1,0 +1,131 @@
+\chapter{Practical Labs and Systems Architecture Exercises}
+
+\section{Introduction}
+Theoretical models must compile. These laboratory exercises translate the abstract mathematics of the previous chapters into executing Python code and Linux diagnostics. The curriculum demands an Ubuntu workstation environment.
+
+\section{Lab 1: Evaluating the Limits of BM25 Parameterization}
+\textbf{Objective:} Implement the probabilistic BM25 formula manually to directly observe how hyperparameter mutations alter document ranking trajectories.
+
+\begin{keyinsight}[The Objective]
+Students must observe that modifying $b \rightarrow 1.0$ violently penalizes document length, while $b \rightarrow 0.0$ equates a 10,000-word document with a 10-word document.
+\end{keyinsight}
+
+\begin{lstlisting}[language=Python, caption=BM25 Scoring Prototype]
+import math
+from collections import Counter
+
+# Corpus Statistics Mockup
+corpus_size = 100000 
+avg_doc_length = 500
+k1 = 1.5
+b = 0.75
+
+def compute_idf(doc_frequency):
+    return math.log(((corpus_size - doc_frequency + 0.5) / (doc_frequency + 0.5)) + 1)
+
+def bm25_score(tf, doc_len, idf):
+    numerator = tf * (k1 + 1)
+    denominator = tf + k1 * (1 - b + b * (doc_len / avg_doc_length))
+    return idf * (numerator / denominator)
+
+# Experiment: Watch the score plateau as tf grows (The Saturation Asymptote)
+idf_val = compute_idf(doc_frequency=50)
+
+for simulated_tf in [1, 5, 10, 50, 100, 500]:
+    score = bm25_score(simulated_tf, doc_len=500, idf=idf_val)
+    print(f"TF: {simulated_tf:<4} | BM25 Score: {score:.4f}")
+\end{lstlisting}
+
+\section{Lab 2: I/O Subsystem Thrashing with \texttt{fio}}
+\textbf{Objective:} The core mechanism behind LSM-Trees is the physical speed disparity between Random and Sequential writes on non-volatile memory. Use \texttt{Flexible I/O Tester (fio)} to benchmark the raw system bus.
+
+\textbf{Execution Protocol:}
+\begin{enumerate}
+    \item Open the Ubuntu Terminal and install the package: \texttt{sudo apt-get install fio}
+    \item \textbf{Random Write Test (Simulating B-Tree Updates):}
+\begin{verbatim}
+fio --name=random-write --ioengine=posixaio --rw=randwrite \
+    --bs=4k --size=256M --numjobs=1 --iodepth=1 --runtime=30
+\end{verbatim}
+    \item \textbf{Sequential Write Test (Simulating LSM-Tree SSTable Flush):}
+\begin{verbatim}
+fio --name=seq-write --ioengine=posixaio --rw=write \
+    --bs=1M --size=1G --numjobs=1 --iodepth=1 --runtime=30
+\end{verbatim}
+    \item \textbf{Analysis:} Extract the \texttt{Bandwidth (BW)} and \texttt{IOPS} statistics. Calculate the magnitude of superiority the sequential operation holds over the random operation.
+\end{enumerate}
+
+\section{Lab 3: Building an Approximate Nearest Neighbor Graph (FAISS)}
+\textbf{Objective:} Constructing a dense vector representation is useless if querying it is $O(N)$. This lab implements an Inverted File (IVF) structure utilizing Facebook AI Similarity Search (FAISS).
+
+\begin{lstlisting}[language=Python, caption=Training an IVF Index with CPU Fallbacks]
+import faiss
+import numpy as np
+import time
+
+dimension = 768 # Standard BERT output
+num_documents = 100000
+num_queries = 100
+
+# 1. Synthesize normalized vectors (cosine similarity ready)
+documents = np.random.randn(num_documents, dimension).astype('float32')
+faiss.normalize_L2(documents)
+queries = np.random.randn(num_queries, dimension).astype('float32')
+faiss.normalize_L2(queries)
+
+# 2. Define the ANN architecture (IVF with 256 Voronoi clusters)
+num_clusters = 256
+quantizer = faiss.IndexFlatIP(dimension) # Inner Product -> Cosine Sim because L2 normalized
+index = faiss.IndexIVFFlat(quantizer, dimension, num_clusters)
+
+# 3. Train the K-Means centroids and add data
+print("Training Centroids...")
+index.train(documents)
+index.add(documents)
+
+# 4. Benchmarking
+index.nprobe = 8 # Only scan the 8 closest clusters during search
+start_time = time.time()
+distances, indices = index.search(queries, k=5)
+print(f"Executed 100 queries in {time.time() - start_time:.4f} seconds.")
+\end{lstlisting}
+
+\section{Lab 4: The Minimal RAG Orchestrator}
+\textbf{Objective:} Assemble a local, offline RAG pipeline to vividly demonstrate how a Large Language Model can be grounded by an external Vector Database.
+
+\textbf{Requirements:} \texttt{pip install sentence-transformers transformers}
+
+\begin{lstlisting}[language=Python, caption=The Generative Context Injection]
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+# A heavily simplified, localized embedding and generation structure.
+retriever = SentenceTransformer('all-MiniLM-L6-v2') 
+corpus = [
+    "Mansoura University was founded in 1972.",
+    "The Faculty of Computers and Information Sciences is located in Mansoura.",
+    "Information Retrieval is a core systems subject."
+]
+corpus_embeddings = retriever.encode(corpus, convert_to_tensor=False)
+
+def execute_rag(user_query):
+    query_emb = retriever.encode([user_query])
+    
+    # 1. Dot-product semantic matching
+    similarities = np.dot(corpus_embeddings, query_emb.T).flatten()
+    best_doc_idx = np.argmax(similarities)
+    context = corpus[best_doc_idx]
+    
+    # 2. Prompt Engineering (The RAG Template)
+    prompt = f"""
+    System: Answer the question using ONLY the following context.
+    Context: {context}
+    
+    User: {user_query}
+    Answer:"""
+    
+    print("PROMPT INJECTED TO LLM:\n", prompt)
+    # IN A REAL PIPELINE: return llm_generator.generate(prompt)
+
+execute_rag("When was the university established?")
+\end{lstlisting}

@@ -1,0 +1,119 @@
+\chapter{Neural IR, Embeddings, and Dense Retrieval}
+
+\section{Introduction}
+Classical lexical retrieval (like BM25) fails when the user's query and the relevant document use different vocabulary (the "vocabulary mismatch" problem). Neural Information Retrieval solves this by embedding both queries and documents into a continuous vector space where semantic proximity dictates relevance.
+
+\section{The Bi-Encoder Architecture}
+The dominant architecture for dense retrieval is the \textbf{Bi-Encoder} (or Dual Encoder). 
+A Bi-Encoder uses two neural networks - often Transformer encoders like BERT - to process the query $q$ and document $d$ independently.
+
+\begin{definition}[Dense Bi-Encoder Formulation]
+Let $E_q(\cdot)$ and $E_d(\cdot)$ be the query and document encoders. The dense retrieval score is defined as the dot product (or cosine similarity) of their vector outputs:
+$$ score(q, d) = \langle E_q(q), E_d(d) \rangle $$
+Because $E_d(d)$ can be pre-computed offline and indexed, query latency remains low.
+\end{definition}
+
+\section{Contrastive Learning and InfoNCE}
+How do we train these encoders? We use a dataset of queries mapping to positive documents ($q, d^+$). A naive neural network might collapse to mapping everything to the same vector. To prevent this, we use \textit{Contrastive Learning}.
+
+\begin{keyinsight}[The InfoNCE Loss Function]
+The model must learn to pull the query close to the positive document $d^+$ while simultaneously pushing it away from negative documents $d_1^-, \dots, d_k^-$.
+$$ \mathcal{L}(q, d^+, d_{1..k}^-) = -\log \frac{\exp(\langle E_q(q), E_d(d^+) \rangle)}{\exp(\langle E_q(q), E_d(d^+) \rangle) + \sum_{i=1}^{k} \exp(\langle E_q(q), E_d(d_i^-) \rangle)} $$
+\end{keyinsight}
+This function scales based on the number of negatives $k$. Efficient training relies heavily on \textit{In-Batch Negatives}, where all other positive documents in the training batch act as negatives for the current query.
+
+\section{Advanced Training: Hard Negative Mining}
+Randomly sampling negative documents produces "easy" negatives (e.g., comparing physics to biology). The model learns nothing from easy negatives.
+\textbf{Hard Negatives} are documents that are semantically similar or lexically identical to the query but are fundamentally irrelevant (e.g., retrieving a document about "Python the snake" for a query about "Python programming"). Mining these using BM25 or previous versions of the dense model (like in ANCE - Approximate Nearest Neighbor Negative Contrastive Estimation) drastically improves the model's discerning power.
+
+\section{Summary}
+Dense Retrieval fundamentally transforms matching from a string-overlap problem into a geometric distance problem. While vastly superior for contextual nuance, it requires significant compute (GPUs) to encode and demands powerful Approximate Nearest Neighbor (ANN) indexes to execute searches.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What is the primary architectural advantage of a Bi-Encoder over a Cross-Encoder for first-stage retrieval?
+    \begin{enumerate}[label=(\alph*)]
+        \item Cross-Encoders are less accurate.
+        \item Bi-Encoders allow all document embeddings to be calculated offline and cached.
+        \item Bi-Encoders only use CPUs.
+        \item Bi-Encoders do not require neural networks.
+    \end{enumerate}
+    
+    \item Dense embeddings typically exist in what kind of mathematical construct?
+    \begin{enumerate}[label=(\alph*)]
+        \item A boolean array.
+        \item A highly sparse multi-dimensional vector.
+        \item A continuous, dense, low-dimensional vector space (e.g., $d=768$).
+        \item A relational SQL table.
+    \end{enumerate}
+    
+    \item The InfoNCE loss function is mathematically derived from:
+    \begin{enumerate}[label=(\alph*)]
+        \item Linear Regression.
+        \item Softmax / Cross-Entropy over a set of positive and negative candidates.
+        \item Bubble sort complexity.
+        \item The Pythagorean theorem.
+    \end{enumerate}
+    
+    \item "In-Batch Negatives" refers to:
+    \begin{enumerate}[label=(\alph*)]
+        \item Failing a test batch.
+        \item Reusing positive documents of other queries within the same GPU training batch as negatives for the current query.
+        \item Using documents with negative sentiment.
+        \item Deleting documents from the batch.
+    \end{enumerate}
+    
+    \item What constitutes a "Hard Negative" in neural IR training?
+    \begin{enumerate}[label=(\alph*)]
+        \item A text file that cannot be opened.
+        \item A document that is lexically similar and highly ranked by BM25, but is factually irrelevant to the specific query intent.
+        \item A document in a foreign language.
+        \item A completely random document from the corpus.
+    \end{enumerate}
+    
+    \item Which retrieval system completely sidesteps the "Vocabulary Mismatch" problem natively?
+    \begin{enumerate}[label=(\alph*)]
+        \item BM25
+        \item TF-IDF
+        \item Dense Retrieval
+        \item Strict Boolean AND
+    \end{enumerate}
+    
+    \item In a dense model, the relevance score $score(q,d)$ is typically computed via:
+    \begin{enumerate}[label=(\alph*)]
+        \item Counting word overlaps.
+        \item Cosine similarity or inner dot product.
+        \item Levenshtein distance.
+        \item Jaccard similarity.
+    \end{enumerate}
+    
+    \item What does ANCE (Approximate Nearest Neighbor Negative Contrastive Estimation) primarily contribute to dense training?
+    \begin{enumerate}[label=(\alph*)]
+        \item It trains models using purely random negatives.
+        \item It dynamically selects increasingly difficult hard negatives from an ANN index during training.
+        \item It compresses the vectors into binary codes.
+        \item It rewrites the queries to be longer.
+    \end{enumerate}
+    
+    \item Why must we push negative documents away during contrastive learning?
+    \begin{enumerate}[label=(\alph*)]
+        \item Because the storage disk is full.
+        \item To prevent representation collapse, ensuring that not all documents map to the exact same vector.
+        \item Because the user clicked "dislike".
+        \item To decrease the vector dimensionality.
+    \end{enumerate}
+    
+    \item Dense retrieval often requires backing by which data structure for fast execution at scale?
+    \begin{enumerate}[label=(\alph*)]
+        \item Inverted Index
+        \item ANN (Approximate Nearest Neighbor) Graph like HNSW
+        \item Ext4 Extents
+        \item HashMap
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (b), 4. (b), 5. (b), 6. (c), 7. (b), 8. (b), 9. (b), 10. (b)

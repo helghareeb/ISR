@@ -1,0 +1,133 @@
+\chapter{Query Processing, Compression, and Approximate Retrieval}
+
+\section{Introduction}
+As corpora scale to billions of documents, the inverted index becomes too large for memory, and exhaustive vector distance calculations become computationally intractable. This chapter investigates the algorithms that make retrieval fast: integer compression for postings lists, dynamic pruning for lexical search, and Approximate Nearest Neighbor (ANN) search for dense vectors.
+
+\section{Index Compression Techniques}
+An uncompressed postings list of 1 billion Integers (DocIDs) requires 4GB of memory. Compression exploits the property that a postings list is a monotonically increasing sequence of integers.
+
+\subsection{Delta Encoding}
+Instead of storing absolute DocIDs, we store the intervals (deltas) between them.
+\begin{example}
+Absolute DocIDs: \texttt{10, 15, 20, 21, 50} \\
+Delta Encoded: \texttt{10, 5, 5, 1, 29}
+\end{example}
+Deltas are much smaller numbers, which can be encoded using fewer bits. If the term is very frequent, the deltas approach 1.
+
+\subsection{Variable-Byte (VByte) and Bit-Aligned Encodings}
+Standard integers use a fixed 32 or 64 bits. VByte encoding uses only as many bytes as necessary. 7 bits of each byte store data, and the 8th bit acts as a continuation flag (1 if more bytes follow, 0 if it's the last byte).
+More advanced bit-aligned schemes like Elias-$\gamma$ and Elias-$\delta$ encoding achieve even higher compression at the cost of slower decoding speeds, establishing a fundamental trade-off between space and CPU cycles.
+
+\section{Dynamic Pruning (Early Termination)}
+When a user asks for the top $k$ results (e.g., $k=10$), evaluating the score of every document that contains at least one query term is wasteful.
+
+\begin{definition}[The WAND Algorithm]
+Weak AND (WAND) is a dynamic pruning algorithm. It calculates an upper bounding score for each term in the index. During query execution, if the sum of the upper bounds of the terms present in a candidate document cannot mathematically exceed the minimum score currently required to enter the top-$k$ heap, the document is entirely skipped.
+\end{definition}
+WAND reduces query latency by orders of magnitude for disjunctive (OR) queries without reducing ranking precision.
+
+\section{Approximate Nearest Neighbor (ANN) Search}
+In Dense Retrieval, vectors are dense floats. The exact search (K-Nearest Neighbors, or KNN) requires $O(N \cdot d)$ operations, where $N$ is the corpus size and $d$ is the dimensionality. We must trade exactness for speed using ANN.
+
+\subsection{Inverted File Index (IVF)}
+IVF partitions the vector space using k-means clustering.
+\begin{enumerate}
+    \item \textbf{Training Phase:} Find $C$ centroids in the vector space.
+    \item \textbf{Indexing Phase:} Assign every document vector to its nearest centroid, creating an "inverted list" per centroid.
+    \item \textbf{Search Phase:} Compare the query to the $C$ centroids. Pick the nearest $nprobe$ centroids, and only calculate exact distances against the documents within those specific lists.
+\end{enumerate}
+
+\subsection{Hierarchical Navigable Small World (HNSW) Graphs}
+HNSW constructs a multi-layered graph. The top layers are sparse, allowing for fast, long-distance hops across the vector space. As the search descends through the layers, the graph becomes denser, fine-tuning the local search. It provides $O(\log N)$ search complexity and is the current industry gold standard for low-latency vector databases.
+
+\section{Summary}
+Algorithms scale systems when hardware alone cannot. Compression trades CPU cycles for reduced disk I/O. Pruning algorithms like WAND allow exact lexical top-k retrieval without scanning the entire index. In the neural era, ANN structures like IVF and HNSW form the lifeblood of vector databases, enabling semantic search at a massive scale.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What is the primary prerequisite for applying Delta Encoding to a postings list?
+    \begin{enumerate}[label=(\alph*)]
+        \item The list must contain term frequencies.
+        \item The list of DocIDs must be monotonically increasing (sorted).
+        \item The vocabulary must be stemmed.
+        \item The file system must be ext4.
+    \end{enumerate}
+    
+    \item In Variable-Byte (VByte) encoding, what is the purpose of the 8th bit in each byte?
+    \begin{enumerate}[label=(\alph*)]
+        \item To act as a parity check for error correction.
+        \item To indicate the sign (positive/negative) of the number.
+        \item To serve as a continuation flag, indicating if the next byte belongs to the same number.
+        \item To store the term frequency.
+    \end{enumerate}
+    
+    \item The WAND algorithm accelerates query processing primarily by:
+    \begin{enumerate}[label=(\alph*)]
+        \item Storing the index entirely in GPU RAM.
+        \item Compressing the query string.
+        \item Pre-calculating document upper bounds to skip evaluating documents that cannot enter the top-$k$.
+        \item Using Bloom filters.
+    \end{enumerate}
+    
+    \item K-Nearest Neighbor (exact KNN) has a relative search time complexity of $O(N \cdot d)$. What does $N$ represent?
+    \begin{enumerate}[label=(\alph*)]
+        \item Number of queries per second.
+        \item Number of dimensions in the vector.
+        \item Total number of document vectors in the corpus.
+        \item Total number of nodes in the cluster.
+    \end{enumerate}
+    
+    \item In the IVF (Inverted File) vector index, what algorithm is typically used during the training phase to find centroids?
+    \begin{enumerate}[label=(\alph*)]
+        \item Dijkstra's Algorithm
+        \item k-means clustering
+        \item Backpropagation
+        \item Bubble Sort
+    \end{enumerate}
+    
+    \item What does the $nprobe$ parameter control in an IVF index?
+    \begin{enumerate}[label=(\alph*)]
+        \item The number of CPU threads utilized.
+        \item The number of nearest centroids (clusters) to search during query time.
+        \item The size of the vector dimension.
+        \item The amount of RAM allocated to the index.
+    \end{enumerate}
+    
+    \item What makes HNSW (Hierarchical Navigable Small World) particularly fast?
+    \begin{enumerate}[label=(\alph*)]
+        \item It uses multi-layered graphs where top layers allow fast long-distance traversal.
+        \item It converts dense vectors back into sparse keywords.
+        \item It runs exclusively on the Network Interface Card.
+        \item It only works for vocabularies under 10,000 words.
+    \end{enumerate}
+    
+    \item A system employing ANN trades away perfect \textit{Recall} in exchange for heavily improved:
+    \begin{enumerate}[label=(\alph*)]
+        \item Power consumption and Latency
+        \item Lexical keyword exactness
+        \item Compression ratio
+        \item Disk space
+    \end{enumerate}
+    
+    \item Compared to Elias-$\gamma$ encoding, VByte encoding is generally:
+    \begin{enumerate}[label=(\alph*)]
+        \item Less space-efficient but faster to decode due to byte-alignment.
+        \item More space-efficient and faster.
+        \item Used exclusively for floating-point numbers.
+        \item Used only in quantum computers.
+    \end{enumerate}
+    
+    \item Which of these search types strictly requires an ANN index for scale?
+    \begin{enumerate}[label=(\alph*)]
+        \item Exact keyword matching (BM25)
+        \item Dense Semantic Embeddings matching
+        \item Boolean "AND" operator search
+        \item Stopword filtering
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (c), 4. (c), 5. (b), 6. (b), 7. (a), 8. (a), 9. (a), 10. (b)

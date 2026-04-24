@@ -1,0 +1,43 @@
+\chapter{Comprehensive Examination Question Bank}
+
+\section{Introduction}
+This question bank is curated for pre-master students at the Faculty of Computers and Information Sciences, Mansoura University. The questions are intentionally designed to synthesize theoretical information retrieval concepts with hard systems engineering principles.
+
+\begin{keyinsight}[Instructor Note]
+These essay questions do not have a single trivial answer. They require the student to justify their architectural choices, demonstrating an understanding of the trade-offs between precision, recall, latency, and operational cost.
+\end{keyinsight}
+
+\section{Domain 1: Search Architecture and Text Processing}
+
+\textbf{Q1.1: The Limits of Tokenization.} A legal analytics firm notices their inverted index fails to properly retrieve documents related to "c.p.a." (Certified Public Accountant) when users query for "CPA". Detailed tracing reveals the tokenization protocol aggressively strips punctuation and normalizes to lowercase.
+\textit{Task:} Design a robust text preprocessing pipeline that resolves this. Contrast the performance implications of rule-based \textit{Stemming} versus dictionary-based \textit{Lemmatization} in a massive legal corpus. \\
+\textbf{Answer Sketch:} Students should identify that naive punctuation stripping destroys semantic identifiers. The pipeline must employ a tokenizer aware of acronyms. Furthermore, legal corpora strictly require Lemmatization; aggressive stemming (e.g., mapping "organization" to "organ") causes catastrophic precision failures in legal discovery.
+
+\textbf{Q1.2: Positional Indexing and Storage Footprint.} Explain why the inclusion of skip pointers and positional offset data within a postings list is mandatory for modern web search, yet severely detrimental to I/O latency if not compressed. \\
+\textbf{Answer Sketch:} Positional data enables phrase queries (e.g., "New York"). Without it, the engine only knows both words exist, not if they are adjacent. Skip pointers allow sub-linear boolean intersections. Together, they exponentially inflate index size, mandating integer compressions (like VByte or Delta Encoding) to prevent bottlenecking the disk bus.
+
+\section{Domain 2: Ranking Models and Mathematics}
+
+\textbf{Q2.1: The BM25 Saturation Asymptote.} The BM25 equation features the parameter $k_1$. Mathematically describe the boundary condition of the term frequency component as $tf \rightarrow \infty$. \\
+\textbf{Answer Sketch:} As $tf \rightarrow \infty$, the fraction $\frac{tf \cdot (k_1 + 1)}{tf + k_1}$ simplifies to $k_1 + 1$. The student must explain that BM25 imposes a hard ceiling on the value of term repetition, unlike raw TF which grows logarithmically indefinitely, thus preventing keyword stuffing.
+
+\textbf{Q2.2: Dense vs. Sparse Prototyping.} Contrastive Learning utilizes the InfoNCE loss function. Explain why mining \textit{Hard Negatives} (via BM25) during the training of a Bi-Encoder yields superior retrieval precision compared to using purely random in-batch negatives. \\
+\textbf{Answer Sketch:} Random negatives (e.g., comparing a biology query to a culinary document) are too easy; the loss gradient approaches zero quickly. Hard negatives (lexically overlapping but semantically distinct) force the neural network to learn fine-grained conceptual delineations, explicitly addressing the vocabulary mismatch problem.
+
+\section{Domain 3: Storage Systems and Algorithms}
+
+\textbf{Q3.1: LSM-Trees vs. B-Trees.} A social media network is attempting to index a real-time "firehose" of user comments. The engineering team deployed a standard B-Tree index but observed severe disk thrashing and halted ingestion. 
+\textit{Task:} Explain the root cause of this failure regarding disk physics, and justify why an LSM-Tree (like RocksDB) is the mathematically correct structural choice. \\
+\textbf{Answer Sketch:} The firehose consists of high-frequency random writes. B-Trees update in-place, causing massive random page splits (Read-Modify-Write cycles) that destroy I/O throughput. The LSM-Tree absorbs these into a MemTable and flushes them as sequential appends (SSTables). Disk sequential write speed heavily outpaces random write speed.
+
+\textbf{Q3.2: Write Amplification.} Define Write Amplification within the context of the LSM-Tree's Compaction phase. How do Bloom Filters mitigate the counter-problem of Read Amplification? \\
+\textbf{Answer Sketch:} Compaction merge-sorts SSTables. A single 1MB file may be rewritten 10 times as it moves down the LSM tiers (Write Amplification). Bloom filters prevent the system from needlessly reading these multiple SSTables from disk during a query if the required key is mathematically guaranteed not to be in them (mitigating Read Amplification).
+
+\section{Domain 4: Distributed Systems and RAG Architecture}
+
+\textbf{Q4.1: The CAP Theorem in Search.} A search backend relies on an asynchronous multi-datacenter replica architecture. A network partition completely severs Datacenter A from the primary Datacenter B. Explain how the system will behave under an AP (Availability/Partition Tolerance) configuration versus a CP (Consistency/Partition Tolerance) configuration. \\
+\textbf{Answer Sketch:} Under AP, Datacenter A continues serving user queries using its localized (stale) replica of the index. Under CP, Datacenter A actively rejects all search queries until the connection to the primary is restored. Search engines overwhelmingly prefer AP.
+
+\textbf{Q4.2: Hallucination and the RAG Paradigm.} You represent an enterprise deploying a Retrieval-Augmented Generation (RAG) system internal to a corporate environment. Employees report the LLM is synthesizing company policies that do not exist. 
+\textit{Task:} Detail the architectural modifications regarding \textit{Provenance} and \textit{Metadata Citing} required to forcefully ground the LLM's output. \\
+\textbf{Answer Sketch:} The system must inject explicit structural prompts dictating that the LLM \textit{only} answers using the retrieved context. The LLM must be configured (or fine-tuned) to append the unique \textit{Chunk ID} metadata to the end of every generated sentence. If the orchestrator detects an output token sequence with no valid reference ID, it triggers an early-stop and logs a hallucination warning.

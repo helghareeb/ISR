@@ -1,0 +1,126 @@
+\chapter{Databases, File Systems, and Local Persistence}
+
+\section{Introduction}
+A storage engine like RocksDB or InnoDB operates entirely at the application layer. Below this layer lies the kernel and the file system, which manage the physical blocks on disk. Information retrieval systems, such as Elasticsearch, depend heavily on the kernel's Page Cache and file system semantics to serve results rapidly.
+
+\section{File System Architecture}
+The POSIX file system abstraction treats a file as a linear array of bytes. However, physically, data is scattered across disk blocks.
+
+\begin{definition}[Inode]
+An index node (inode) is a fundamental data structure in Unix-like file systems. It stores the metadata of a file (size, permissions, ownership, timestamps) and, crucially, the pointers to the physical data blocks on the disk.
+\end{definition}
+
+As a file grows, direct pointers inside the inode exhaust, and it must use single, double, and triple indirect pointers. To mitigate this fragmentation, modern file systems use \textbf{Extents}.
+An extent is a contiguous area of storage in a file system, defined by a starting block and a length. Extents drastically reduce metadata overhead for large sequential files (like SSTables).
+
+\section{Prominent Local File Systems}
+A search cluster's performance is often dictated by the underlying file system.
+\begin{itemize}
+    \item \textbf{ext4:} The default Linux file system. It relies heavily on extents and delayed allocation. It is robust, well-understood, and extremely stable, but starts to struggle with directories containing millions of files (a common issue in naive inverted index implementations).
+    \item \textbf{XFS:} A highly scalable file system originally developed by Silicon Graphics. It utilizes B+ trees everywhere (even for free space tracking) and allows highly parallel, multi-threaded I/O, making it the preferred file system for massive database clusters.
+    \item \textbf{ZFS:} An advanced logical volume manager and file system. It uses a Copy-On-Write (COW) transactional model. While inherently safe and natively supporting compression/snapshots, the COW overhead can induce high Write Amplification under database workloads.
+\end{itemize}
+
+\section{Memory-Mapped I/O (mmap)}
+Historically, applications explicitly load file data into a user-space buffer via the \texttt{read()} system call. This triggers a context switch and double-copies the data (Disk $\rightarrow$ Kernel Page Cache $\rightarrow$ User Buffer).
+
+\begin{keyinsight}[The Power of mmap]
+Instead of allocating memory and copying bytes, \texttt{mmap} maps a file directly into the application's virtual address space.
+\end{keyinsight}
+With \texttt{mmap}, reading an array index physically triggers a page fault if the data is not in memory; the kernel loads it seamlessly. Systems like Elasticsearch and Lucene rely entirely on \texttt{mmap} and the kernel's LRU (Least Recently Used) Page Cache to keep the hot segments of the inverted index in RAM, removing the need to manage their own application-level caching for file segments.
+
+\section{Journaling and Durability}
+Local file systems ensure structural integrity against sudden power loss via Journaling.
+Before updating the file system metadata (e.g., allocating a new block to a file), the intention is explicitly written to a contiguous sequential log (the Journal). During a reboot after a crash, the system replays the journal to restore consistency, avoiding a hours-long \texttt{fsck} pass over the disk.
+
+\section{Summary}
+Understanding file system behavior and memory-mapping is critical for IR engineers. Optimizing index loading times and query latency is not just an algorithmic challenge; it is a systems engineering challenge that requires aligning application logic with kernel-level block storage semantics.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What is an "inode" in a Unix-like file system?
+    \begin{enumerate}[label=(\alph*)]
+        \item A user's profile picture.
+        \item A data structure that stores structural file metadata and pointers to physical disk blocks.
+        \item A network protocol header.
+        \item A mathematical matrix used in Vector Databases.
+    \end{enumerate}
+    
+    \item What is the primary purpose of an "Extent" in a modern file system?
+    \begin{enumerate}[label=(\alph*)]
+        \item To extend the warranty of the hard drive.
+        \item To allow files to exceed 4GB.
+        \item To represent a contiguous block of disk space efficiently, reducing fragmentation and inode pointer overhead.
+        \item To encrypt the file system.
+    \end{enumerate}
+    
+    \item Which Linux file system is famous for using B+ tree structures internally to support massive, highly parallel I/O throughput?
+    \begin{enumerate}[label=(\alph*)]
+        \item FAT32
+        \item APFS
+        \item NTFS
+        \item XFS
+    \end{enumerate}
+    
+    \item What makes ZFS fundamentally different from ext4 and XFS in how it handles file modifications?
+    \begin{enumerate}[label=(\alph*)]
+        \item It stores data on paper tape.
+        \item It uses a Copy-on-Write (COW) transactional object model.
+        \item It does not use magnetic disks.
+        \item It cannot create directories.
+    \end{enumerate}
+    
+    \item How does the \texttt{mmap()} system call improve search index access performance?
+    \begin{enumerate}[label=(\alph*)]
+        \item It maps a disk file directly to the process's virtual memory, bypassing user-space buffer double-copying.
+        \item It automatically translates documents into different languages.
+        \item It compresses all files into a ZIP format.
+        \item It forces the CPU to run at maximum voltage.
+    \end{enumerate}
+    
+    \item What kernel feature does \texttt{mmap} implicitly leverage to keep frequently accessed parts of the inverted index in RAM?
+    \begin{enumerate}[label=(\alph*)]
+        \item The GPU Shader Core.
+        \item The OS Page Cache (Buffer Cache).
+        \item The Network Interface Card.
+        \item SystemD.
+    \end{enumerate}
+    
+    \item A "Page Fault" in an \texttt{mmap} context occurs when:
+    \begin{enumerate}[label=(\alph*)]
+        \item The user's browser crashes.
+        \item The application tries to read a memory address mapped to a file, but the data is not currently in RAM, forcing the kernel to fetch it from disk.
+        \item The disk physically breaks.
+        \item The system runs out of power.
+    \end{enumerate}
+    
+    \item Why do modern file systems implement "Journaling"?
+    \begin{enumerate}[label=(\alph*)]
+        \item To record the browsing history of the user.
+        \item To ensure rapid structural recovery and consistency after a sudden power loss or crash.
+        \item To create daily backups to the cloud.
+        \item To keep a log of SQL queries.
+    \end{enumerate}
+    
+    \item A major issue with naive file-per-document implementations in early search engines on ext4 is:
+    \begin{enumerate}[label=(\alph*)]
+        \item The files become too colorful.
+        \item Exhaustion of available inodes due to millions of tiny files, even if the disk space is not full.
+        \item Ext4 cannot store text.
+        \item The files delete themselves after 24 hours.
+    \end{enumerate}
+    
+    \item The POSIX standard represents files to the application simply as:
+    \begin{enumerate}[label=(\alph*)]
+        \item A linear stream or array of bytes.
+        \item A multidimensional graph.
+        \item A SQL table.
+        \item A vector embedding.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (d), 4. (b), 5. (a), 6. (b), 7. (b), 8. (b), 9. (b), 10. (a)

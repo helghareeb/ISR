@@ -1,0 +1,134 @@
+\chapter{Distributed and Cloud Storage Systems}
+
+\section{Introduction}
+When a corpus exceeds the vertical scaling limits of a single machine's storage subsystem, we must transition to distributed architectures. Information Retrieval at web-scale relies entirely on orchestrating hundreds or thousands of nodes to mimic a unified logical layer. This chapter explores Object Storage, Distributed File Systems, and the foundational theorems of distributed computing.
+
+\section{Storage Abstractions}
+Historically, systems relied exclusively on block and file storage. The cloud era introduced a fundamentally different paradigm.
+
+\begin{itemize}
+    \item \textbf{POSIX Distributed File Systems (e.g., HDFS):} Provide a hierarchical directory interface over a cluster. Data is divided into chunks (e.g., 128MB) and replicated across DataNodes. It is optimized for enormous batch processing (MapReduce) but struggles severely with millions of tiny files due to NameNode metadata bottlenecks.
+    \item \textbf{Object Storage (e.g., AWS S3):} Discards the hierarchical directory structure in favor of a flat namespace. Data is stored as an `Object` (data bytes + arbitrary metadata) identified by a unique key within a bucket. It communicates exclusively via RESTful HTTP APIs.
+    \item \textbf{Content-Addressed Storage (e.g., IPFS):} Instead of locating a file by its physical location or a user-defined name, it is located by the cryptographic hash of its contents (CID). This inherently provides deduplication and verifiability.
+\end{itemize}
+
+\begin{keyinsight}[Why Search Engines Love Object Storage]
+Modern search platforms increasingly decouple computing from storage. The inverted index is built and pushed to an Object Store (like S3). Stateless search nodes lazily pull index segments from S3 into local NVMe caches on demand.
+\end{keyinsight}
+
+\section{Replication and Fault Domains}
+Hardware fails constantly in large clusters. To ensure Availability, data must be replicated.
+
+\textbf{Replication Factor (RF):} The number of copies of each block maintained by the cluster (typically RF=3).
+The storage system must be aware of \textbf{Fault Domains}. If RF=3, putting all three copies on the same server rack is dangerous; a single top-of-rack switch failure destroys data availability. A properly configured HDFS or Ceph cluster will distribute replicas across different servers, racks, and datacenters.
+
+\section{Consistency and the CAP Theorem}
+When data is replicated, changing it introduces severe synchronization challenges.
+
+\begin{definition}[The CAP Theorem (Brewer, 2000)]
+A distributed data store can simultaneously provide at most two out of the following three guarantees:
+\begin{enumerate}
+    \item \textbf{Consistency (C):} Every read receives the most recent write or an error.
+    \item \textbf{Availability (A):} Every request receives a (non-error) response, without the guarantee that it contains the most recent write.
+    \item \textbf{Partition Tolerance (P):} The system continues to operate despite an arbitrary number of messages being dropped or delayed by the network between nodes.
+\end{enumerate}
+\end{definition}
+
+Network partitions (P) are unavoidable physical realities. Therefore, system designers must choose between AP (Availability) and CP (Consistency).
+
+\begin{itemize}
+    \item \textbf{AP Systems (Eventual Consistency):} Suitable for consumer indexing. A user querying a search engine during a network split will still get results (Available), even if a few newly uploaded documents are missing from the index (Eventually Consistent).
+    \item \textbf{CP Systems (Strong Consistency):} Systems utilizing consensus algorithms like Raft or Paxos. If synchronization breaks, the system rejects queries rather than serving stale data.
+\end{itemize}
+
+\section{Summary}
+Scaling ISR requires abandoning the illusions of local POSIX semantics. Object stores dominate the cloud landscape due to their infinite horizontal scaling capacity and flat namespace. When managing these distributed stores, understanding the fundamental trade-offs between consistency and availability dictates the reliability of the entire search ecosystem.
+
+\section{Review Questions}
+
+\subsection{Multiple Choice Questions}
+
+\begin{enumerate}
+    \item What is the fundamental difference between Object Storage (e.g., S3) and a traditional File System?
+    \begin{enumerate}[label=(\alph*)]
+        \item Object storage does not use hard drives.
+        \item Object storage uses a flat namespace identified by unique keys, discarding hierarchical directory trees.
+        \item File systems cannot store binary data.
+        \item Object storage is always offline.
+    \end{enumerate}
+    
+    \item In the context of HDFS, what is the primary role of the NameNode?
+    \begin{enumerate}[label=(\alph*)]
+        \item To mine cryptocurrencies.
+        \item To physically store all the data blocks.
+        \item To manage the file system namespace and map files to DataNodes.
+        \item To encrypt the data.
+    \end{enumerate}
+    
+    \item Content-Addressed Storage (like IPFS) retrieves data based on:
+    \begin{enumerate}[label=(\alph*)]
+        \item The cryptographic hash of the data itself.
+        \item The IP address of the server.
+        \item A user-defined string like "/home/user/doc.txt".
+        \item The geographical location of the hard drive.
+    \end{enumerate}
+    
+    \item What is a "Fault Domain" in cluster architecture?
+    \begin{enumerate}[label=(\alph*)]
+        \item An invalid website URL.
+        \item A group of components that share a single point of failure (e.g., a power supply or a network switch).
+        \item A corrupted sector on a hard disk.
+        \item A bug in the Linux kernel.
+    \end{enumerate}
+    
+    \item According to the CAP theorem, it is impossible for a distributed data store to guarantee more than two of which three properties simultaneously?
+    \begin{enumerate}[label=(\alph*)]
+        \item Compute, Analytics, Processing
+        \item Consistency, Availability, Partition Tolerance
+        \item Capacity, Agility, Performance
+        \item Caching, APIs, Protocols
+    \end{enumerate}
+    
+    \item Why must modern distributed systems effectively choose between Consistency and Availability?
+    \begin{enumerate}[label=(\alph*)]
+        \item Because Partition Tolerance is not a choice; network failures and delays will inevitably occur.
+        \item Because CPUs are too slow.
+        \item Because the speed of light is too fast.
+        \item Because Object Storage does not support both.
+    \end{enumerate}
+    
+    \item "Eventual Consistency" means that:
+    \begin{enumerate}[label=(\alph*)]
+        \item The system will eventually be consistent, but reads may occasionally return slightly stale data.
+        \item The data is consistently corrupted over time.
+        \item The system will only be available on weekends.
+        \item Writes are guaranteed, but reads are not.
+    \end{enumerate}
+    
+    \item Search engines typically operate as an "AP" system under the CAP theorem. Why?
+    \begin{enumerate}[label=(\alph*)]
+        \item They cannot handle partitions.
+        \item It is generally better to show a user slightly older search results (Availability) than to show an error page (Consistency) during a cluster failure.
+        \item Strong consistency is required by law.
+        \item They do not replicate data.
+    \end{enumerate}
+    
+    \item In Object Storage, data payloads mathematically bind themselves to:
+    \begin{enumerate}[label=(\alph*)]
+        \item A specific sector on a hard drive.
+        \item A unique Object Key and a rich set of user-defined Metadata.
+        \item A specific directory like \texttt{C:/Windows/}.
+        \item A MAC address.
+    \end{enumerate}
+    
+    \item Modern decoupled cloud search engines often use S3 as the ultimate source of truth, while doing what locally?
+    \begin{enumerate}[label=(\alph*)]
+        \item Deleting the internet.
+        \item Lazily pulling segments entirely into local NVMe drives for fast \texttt{mmap} memory execution.
+        \item Writing output to floppy disks.
+        \item Executing all queries entirely over the HTTP REST API on S3.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Answers to MCQs}
+1. (b), 2. (c), 3. (a), 4. (b), 5. (b), 6. (a), 7. (a), 8. (b), 9. (b), 10. (b)
